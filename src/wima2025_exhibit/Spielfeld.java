@@ -350,18 +350,20 @@ public class Spielfeld extends Frame implements WindowListener, KeyListener, Mou
           // ...sonst Farbe auf schwarz setzen
           else
             gBackBuffer.setColor(Color.BLACK);
-
+          // Wenn vorhanden, Grosse setzen...
           if (spielobjekte.get(i).textgrosse != null)
             gBackBuffer.setFont(gBackBuffer.getFont().deriveFont(spielobjekte.get(i).textgrosse));
 
           // ...sonst Font auf 48 setzen
           else
             gBackBuffer.setFont(gBackBuffer.getFont().deriveFont(48f));
-              String[] lines = spielobjekte.get(i).text.split("\n");
-              for (int j = 0; j < lines.length; j++) {
-              gBackBuffer.drawString(lines[j], spielobjekte.get(i).positionX,
+          
+          // Text in Zeilen aufteilen und zeichnen
+          String[] lines = spielobjekte.get(i).text.split("\n");
+          for (int j = 0; j < lines.length; j++) {
+            gBackBuffer.drawString(lines[j], spielobjekte.get(i).positionX,
                 spielobjekte.get(i).positionY + (j * gBackBuffer.getFontMetrics().getHeight()));
-              }
+          }
         }
       }
     }
