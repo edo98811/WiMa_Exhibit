@@ -6,13 +6,6 @@ Created on Fri Jun 20 14:07:08 2025
 @author: dativa
 """
 
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Fri Jun 20 14:07:08 2025
-
-@author: dativa
-"""
 import numpy as np
 import nibabel as nib
 import matplotlib.pyplot as plt
