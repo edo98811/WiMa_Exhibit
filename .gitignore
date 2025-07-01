@@ -42,3 +42,6 @@ local.properties
 .cache-main
 .scala_dependencies
 .worksheet
+
+# Mac specific
+.DS_Store
