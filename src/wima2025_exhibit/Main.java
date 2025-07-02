@@ -10,6 +10,7 @@ class GameRecord {
    * Contains information about the image, mask, whether the guess was correct,
    * and the score.
    */
+
   public String image;
   public String mask;
   public boolean correctlyGuessed;
@@ -31,9 +32,9 @@ class GameRecord {
 class Player {
   /**
    * Represents a player
-   * Stores player age_group, name, gender, score, medical training, a list of GameHistory objects
+   * Stores player age_group, name, gender, score, medical training, a list of
+   * GameHistory objects
    * and the method to save the data to a file.
-   * to track game history and persist player data to files.
    */
   public int age_group;
   public String name;
@@ -99,10 +100,11 @@ public class Main {
 
   // Images and masks list
   public static final List<String> availableImages = new ArrayList<>();
-  public static final String[] availableMasksTypes = { "Overlay", "Outline" };
-  public static final String[] availableMasksOptions = { "Oversized", "Wrong_mask", "Undersized", "" }; // Empty string
-                                                                                                        // for correct
-                                                                                                        // mask
+  public static final String[] availableMasksTypes = { "_Overlay", "_Outline" };
+  public static final String[] availableMasksOptions = { "_Oversized", "_Wrong_mask", "_Undersized", "" }; // Empty
+                                                                                                           // string
+  // for correct
+  // mask
   public static final String image_format = ".png";
 
   // Constants for layout
@@ -468,7 +470,7 @@ public class Main {
                                                                                         // is not correct
 
           // Add game record with the current image and mask
-          currentPlayer.addGameRecord(image.bildname, imageSegmented.bildname, isMaskCorrect(imageSegmented.bildname),
+          currentPlayer.addGameRecord(image.bildname, imageSegmented.bildname, !isMaskCorrect(imageSegmented.bildname),
               computeScore(!isMaskCorrect(imageSegmented.bildname)));
 
           setRandomImageAndMask();
@@ -686,8 +688,8 @@ public class Main {
     // Combine image name with mask suffix to get mask
     String imageBaseName = selectedImage.substring(selectedImage.lastIndexOf('/') + 1, selectedImage.lastIndexOf('.'));
     String selectedMask = "masks/" + imageBaseName
-        + "_" + availableMasksTypes[(int) (Math.random() * availableMasksTypes.length)]
-        + "_" + availableMasksOptions[(int) (Math.random() * availableMasksOptions.length)]
+        + availableMasksTypes[(int) (Math.random() * availableMasksTypes.length)]
+        + availableMasksOptions[(int) (Math.random() * availableMasksOptions.length)]
         + image_format;
 
     System.out.println("Selected image: " + selectedImage);
