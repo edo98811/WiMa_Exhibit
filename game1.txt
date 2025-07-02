@@ -1,0 +1,7 @@
+Player,Gutenberg,D,1,true,0.0
+Game,images/heart.png,masks/heart_Outline_Undersized.png,false,1.0
+Game,images/heart.png,masks/heart_Overlay_Wrong_mask.png,false,1.0
+Game,images/heart.png,masks/heart_Overlay_Wrong_mask.png,false,1.0
+Game,images/heart.png,masks/heart_Overlay_Oversized.png,false,1.0
+Game,images/heart.png,masks/heart_Outline_Wrong_mask.png,false,1.0
+
