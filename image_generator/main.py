@@ -4,37 +4,14 @@
 import numpy as np
 import nibabel as nib
 import matplotlib.pyplot as plt
-from matplotlib.colors import ListedColormap
-from scipy.ndimage import binary_dilation, binary_erosion
+from matplotlib.colors import ListedColormap, Normalize
+from scipy.ndimage import binary_dilation, binary_erosion, shift, rotate, zoom, center_of_mass
 import os
 
 files = ['s1404', 's1350', 's0726']
 organs = ['heart', 'stomach', 'liver', 'kidney_left', 'lung_upper_lobe_left']
 wrong_organs = [ 'lung_upper_lobe_left', 'kidney_left', 'spleen', 'spleen', 'heart']
 coronal_slice_index = [120, 125, 130, 125, 124]  # Each index matches the organ in 'organs'
-
-def save_coronal_slices(img_data, seg_data, output_dir):
-    y_dim = img_data.shape[1]
-    for y in range(y_dim):
-        seg_slice = seg_data[:, y, :]
-        img_slice = img_data[:, y, :]
-        if np.any(seg_slice):  # Only plot if the mask is not all zeros
-            fig, axes = plt.subplots(1, 2, figsize=(10, 5))
-
-            # CT image
-            axes[0].imshow(img_slice.T, cmap='gray', origin='lower')
-            axes[0].set_title(f'CT Coronal y={y}')
-            axes[0].axis('off')
-
-            # CT image with segmentation outline
-            axes[1].imshow(img_slice.T, cmap='gray', origin='lower')
-            axes[1].contour(seg_slice.T, colors='red', linewidths=1)
-            axes[1].set_title('Outline')
-            axes[1].axis('off')
-
-            plt.tight_layout()
-            fig.savefig(f'{output_dir}/coronal_y_{y}.png', bbox_inches='tight')
-            plt.close(fig)
 
 def plot_original(ax, img, title):
     ax.imshow(img, cmap='gray', origin='lower')
@@ -44,15 +21,15 @@ def plot_original(ax, img, title):
 def plot_image_with_contour(ax, img, mask, color, title):
     ax.imshow(img, cmap='gray', origin='lower')
     ax.contour(mask, levels=[0.5], colors=color, linewidths=1)
-    ax.set_title(title)
+    ax.set_title(title, fontsize=10)
     ax.axis('off')
 
-def plot_image_with_overlay(ax, img, mask, cmap, title):
+def plot_image_with_overlay(ax, img, mask, cmap, title, opacity =1):
     ax.imshow(img, cmap='gray', origin='lower')
     alpha_mask = np.zeros_like(mask, dtype=float)
-    alpha_mask[mask > 0] = 0.5
+    alpha_mask[mask > 0] = opacity
     ax.imshow(mask, cmap=cmap, alpha=alpha_mask, origin='lower')
-    ax.set_title(title)
+    ax.set_title(title, fontsize=10)
     ax.axis('off')
 
 def ranked_mask_from_edge(mask):
@@ -78,10 +55,61 @@ def plot_mask_heatmap_overlay(ax, img, mask, cmap='YlOrRd', title='Heatmap'):
         origin='lower',
         interpolation='nearest'  # Ensures blocky, non-smooth heatmap
     )
-    ax.set_title(title)
+    ax.set_title(title, fontsize=10)
     ax.axis('off')
 
-def save_mid_image(img_data, seg_data, wrong_seg_data, output_dir, organ, slice_index):
+def plot_image_with_hatched_outline(ax, img, mask, cmap, title, hatch='/////////', outline_color='yellow',
+                                    outline_width=0.1, hatch_linewidth=0.1):
+    ax.imshow(img, cmap='gray', origin='lower')
+
+    if np.any(mask):
+        # Convert cmap if needed
+        if isinstance(cmap, str):
+            cmap_obj = plt.get_cmap(cmap)
+        else:
+            cmap_obj = cmap
+
+        norm = Normalize(vmin=mask.min(), vmax=mask.max())
+        hatch_color = cmap_obj(norm(mask.max()))
+
+        # Hatched fill with no facecolor
+        c = ax.contourf(mask, levels=[0.5, mask.max() + 1],colors='none', hatches=[hatch], origin='lower')
+
+        # Apply thinner hatch edge color
+        for collection in c.collections:
+            collection.set_edgecolor(hatch_color)
+            collection.set_linewidth(hatch_linewidth)
+
+    ax.set_title(title, fontsize=10)
+    ax.axis('off')
+
+def save_individual_subplots(fig, axes, output_dir, organ):
+    for i in range(3):  # 3 rows
+        for j in range(5):  # 5 columns
+            ax = axes[i, j]
+            if not ax.get_visible():
+                continue
+            title = ax.get_title()
+            safe_title = title.replace(' ', '_').replace('/', '_')
+            filename = f"{output_dir}/{organ}_{safe_title}.png"
+            extent = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+            fig.savefig(filename, bbox_inches=extent)
+
+def displace_segment(seg_slice_flipped):
+    # Get a random angle (in radians, 0 to 2*pi)
+    theta = np.random.uniform(0, 2 * np.pi)
+
+    # git .Compute the shift in x and y directions (20 pixels along theta)
+    dx = 20 * np.cos(theta)
+    dy = 20 * np.sin(theta)
+
+    # 3. Shift the entire mask by (dy, dx)
+    # Note: shift=[dy, dx] because the first axis is rows (y), the second is columns (x)
+    mask_displaced = shift(seg_slice_flipped, shift=[dy, dx], order=0, mode='constant', cval=0)
+
+    return mask_displaced
+
+def create_subplots(img_data, seg_data, wrong_seg_data, output_dir, organ, slice_index):
     if slice_index >= img_data.shape[1]:
         print(f"Warning: y={slice_index} is out of bounds for {organ} in the current image. Using last slice instead.")
         slice_index = img_data.shape[1] - 1
@@ -93,12 +121,16 @@ def save_mid_image(img_data, seg_data, wrong_seg_data, output_dir, organ, slice_
     img_slice_flipped = np.fliplr(img_slice)
     seg_slice_flipped = np.fliplr(seg_slice)
     wrong_mask_flipped = np.fliplr(wrong_seg_slice)
-
+    seg_slice_displaced = displace_segment (seg_slice_flipped) # Code from Fatma
+    
+    '''
     # Only plot if the mask is not all zeros
+    # to be replaced by code from fatma that identifies only slices with masks
     if not np.any(seg_slice_flipped > 0):
         print(f"Mask is all zeros for {organ} at slice {slice_index}, skipping plot.")
         return
-
+    '''
+    
     # Compute boundaries
     dilated_mask = binary_dilation(seg_slice_flipped > 0, iterations=10)
     eroded_mask = binary_erosion(seg_slice_flipped > 0, iterations=5)
@@ -107,7 +139,7 @@ def save_mid_image(img_data, seg_data, wrong_seg_data, output_dir, organ, slice_
     contour_color = 'yellow'
     overlay_cmap = 'summer'
 
-    fig, axes = plt.subplots(3, 5, figsize=(16, 9))  # 3 rows, 4 columns
+    fig, axes = plt.subplots(5, 6, figsize=(16, 12))
 
     # Outline
     plot_original(axes[0, 0], img_slice_flipped, f"{organ}")
@@ -115,43 +147,47 @@ def save_mid_image(img_data, seg_data, wrong_seg_data, output_dir, organ, slice_
     plot_image_with_contour(axes[0, 2], img_slice_flipped, dilated_mask, contour_color, 'Outline Oversized')
     plot_image_with_contour(axes[0, 3], img_slice_flipped, eroded_mask, contour_color, 'Outline Undersized')
     plot_image_with_contour(axes[0, 4], img_slice_flipped, wrong_mask_flipped, contour_color, 'Outline Wrong mask')
+    #plot_image_with_contour(axes[0, 5], img_slice_flipped, seg_slice_displaced, contour_color, 'Outline displaced')# Code from Fatma
 
 
-    # Overlay
+    # Overlay transparent
     axes[1, 0].axis('off')
-    plot_image_with_overlay(axes[1, 1], img_slice_flipped, seg_slice_flipped, overlay_cmap, 'Overlay')
-    plot_image_with_overlay(axes[1, 2], img_slice_flipped, dilated_mask, overlay_cmap, 'Overlay Oversized')
-    plot_image_with_overlay(axes[1, 3], img_slice_flipped, eroded_mask, overlay_cmap, 'Overlay Undersized')
-    plot_image_with_overlay(axes[1, 4], img_slice_flipped, wrong_mask_flipped, overlay_cmap, 'Overlay Wrong mask')
+    plot_image_with_overlay(axes[1, 1], img_slice_flipped, seg_slice_flipped, overlay_cmap, 'Overlay',opacity =0.5)
+    plot_image_with_overlay(axes[1, 2], img_slice_flipped, dilated_mask, overlay_cmap, 'Overlay Oversized', opacity =0.5)
+    plot_image_with_overlay(axes[1, 3], img_slice_flipped, eroded_mask, overlay_cmap, 'Overlay Undersized',opacity = 0.5)
+    plot_image_with_overlay(axes[1, 4], img_slice_flipped, wrong_mask_flipped, overlay_cmap, 'Overlay Wrong mask', opacity = 0.5)
+    #plot_image_with_overlay(axes[1, 5], img_slice_flipped, seg_slice_displaced, overlay_cmap, 'Overlay displaced', opacity = 0.5)
+
+    # Overlay opaque
+    axes[2, 0].axis('off')
+    plot_image_with_overlay(axes[2, 1], img_slice_flipped, seg_slice_flipped, overlay_cmap, 'Overlay')
+    plot_image_with_overlay(axes[2, 2], img_slice_flipped, dilated_mask, overlay_cmap, 'Overlay Oversized')
+    plot_image_with_overlay(axes[2, 3], img_slice_flipped, eroded_mask, overlay_cmap, 'Overlay Undersized')
+    plot_image_with_overlay(axes[2, 4], img_slice_flipped, wrong_mask_flipped, overlay_cmap, 'Overlay Wrong mask')
+    #plot_image_with_overlay(axes[2, 5], img_slice_flipped, seg_slice_displaced, overlay_cmap, 'Overlay displaced')
 
 
     # Heatmap overlays
-    axes[2, 0].axis('off')
-    plot_mask_heatmap_overlay(axes[2, 1], img_slice_flipped, seg_slice_flipped, title='Heatmap')
-    plot_mask_heatmap_overlay(axes[2, 2], img_slice_flipped, dilated_mask, title='Heatmap Oversized')
-    plot_mask_heatmap_overlay(axes[2, 3], img_slice_flipped, eroded_mask, title='Heatmap Undersized')
-    plot_mask_heatmap_overlay(axes[2, 4], img_slice_flipped, wrong_mask_flipped, title='Heatmap Wrong mask')
+    axes[3, 0].axis('off')
+    plot_mask_heatmap_overlay(axes[3, 1], img_slice_flipped, seg_slice_flipped, title='Heatmap')
+    plot_mask_heatmap_overlay(axes[3, 2], img_slice_flipped, dilated_mask, title='Heatmap Oversized')
+    plot_mask_heatmap_overlay(axes[3, 3], img_slice_flipped, eroded_mask, title='Heatmap Undersized')
+    plot_mask_heatmap_overlay(axes[3, 4], img_slice_flipped, wrong_mask_flipped, title='Heatmap Wrong mask')
+    #plot_mask_heatmap_overlay(axes[3, 5], img_slice_flipped, seg_slice_displaced, title='Heatmap displaced')
+
+    # Overlay hatched (striped pattern )
+    axes[4, 0].axis('off')
+    plot_image_with_hatched_outline(axes[4, 1], img_slice_flipped, seg_slice_flipped, overlay_cmap, 'Overlay hatched')
+    plot_image_with_hatched_outline(axes[4, 2], img_slice_flipped, dilated_mask, overlay_cmap, 'Overlay Oversized hatched')
+    plot_image_with_hatched_outline(axes[4, 3], img_slice_flipped, eroded_mask, overlay_cmap, 'Overlay Undersized hatched')
+    plot_image_with_hatched_outline(axes[4, 4], img_slice_flipped, wrong_mask_flipped, overlay_cmap, 'Overlay Wrong hatched')
+    #plot_image_with_hatched_outline(axes[4, 5], img_slice_flipped, seg_slice_displaced, overlay_cmap, 'Overlay displaced')
 
     plt.tight_layout()
     fig.savefig(f'{output_dir}/summary_coronal_y_{slice_index}.png', bbox_inches='tight')
-    #plt.show()
+    plt.show()
+    return fig, axes
 
-    for i in range(3):  # 3 rows
-        for j in range(5):  # 5 columns
-            ax = axes[i, j]
-            # Skip axes that are turned off, if any
-            if not ax.get_visible():
-                continue
-            # Get the title of the subplot
-            title = ax.get_title()
-            # Clean up the title string for use in filenames
-            safe_title = title.replace(' ', '_').replace('/', '_')
-            # Format the filename with organ and title
-            filename = f"{output_dir}/{organ}_{safe_title}.png"
-            # Get the extent of the axis
-            extent = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
-            # Save the subplot
-            fig.savefig(filename, bbox_inches=extent)
 
 for file in files:
     # Load the organ (CT) image
@@ -187,9 +223,12 @@ for file in files:
         output_dir = f'png_images/{file}/{organ}'
         os.makedirs(output_dir, exist_ok=True)
 
-        # Save all coronal slices
-        save_coronal_slices(img_data, seg_data, output_dir)
-
         # Save the summary figure for the specified coronal slice
-        #save_mid_image(img_data, seg_data,wrong_seg_data, output_dir, organ, slice_index)
+        result = create_subplots(img_data, seg_data, wrong_seg_data, output_dir, organ, slice_index)
+        if result is None:
+            print("Error: create_subplots returned None. Check function logic or input data.")
+        else:
+            ig, axes = result
+            
+        #save_individual_subplots(fig, axes, output_dir, organ)
 
