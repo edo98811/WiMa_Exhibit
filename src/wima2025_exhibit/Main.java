@@ -88,7 +88,7 @@ public class Main {
   // Constants
   public static final double max_game_time = 30.0; // Maximum game time in seconds
   public static final String fileName = "game1.txt"; // File name for saving game data
-  public static final int repetitions_per_session = 5; // Number of games per player
+  public static final int repetitions_per_session = 2; // Number of games per player
   public static final int update_frequency = 50; // How often to update the game state in milliseconds
 
   // Possible names.. to add
@@ -103,8 +103,7 @@ public class Main {
   public static final String[] availableMasksTypes = { "_Overlay", "_Outline" };
   public static final String[] availableMasksOptions = { "_Oversized", "_Wrong_mask", "_Undersized", "" }; // Empty
                                                                                                            // string
-  // for correct
-  // mask
+  // image format
   public static final String image_format = ".png";
 
   // Constants for layout
@@ -210,11 +209,11 @@ public class Main {
     ageText.positionX = screen_center_x - 300;
     ageText.positionY = start_y + 30;
 
-    // Age Minus Button (Left of Age Text)
+    // Age Minus Button 
     ageMinus.positionX = screen_center_x + 450;
     ageMinus.positionY = start_y;
 
-    // Age Plus Button (Right of Age Text)
+    // Age Plus Button
     agePlus.positionX = screen_center_x + 550;
     agePlus.positionY = start_y;
 
@@ -477,7 +476,7 @@ public class Main {
         }
       } else {
 
-        // Reset the already pressed flag if the mouse is released
+        // Reset the   pressed flag if the mouse is released
         already_pressed = false;
       }
 
@@ -531,7 +530,7 @@ public class Main {
     // Set screen to 1
     setScreen(1);
 
-    return new Player(possibleNames[(int) (Math.random() * possibleNames.length)]);
+    return new Player(possibleAdjectives[(int) (Math.random() * possibleAdjectives.length)] + possibleNames[(int) (Math.random() * possibleNames.length)]);
   }
 
   private static void setScreen(int target_screen) {
