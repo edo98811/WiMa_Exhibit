@@ -1,0 +1,87 @@
+
+Dataset from https://zenodo.org/records/10047263. It is a subset of the TotalSegmentator Dataset https://zenodo.org/records/10047292
+
+Number of patients: 102
+
+Gender distribution:
+m: 63
+f: 38
+
+Age distribution (statistics):
+Min age: 23
+Max age: 91
+Mean age: 67.06
+Median age: 68.0
+1st quartile (25%): 61.0
+3rd quartile (75%): 75.0
+Standard deviation: 13.20
+
+Age distribution (by bins):
+0-9: 0
+10-19: 0
+20-29: 2
+30-39: 2
+40-49: 6
+50-59: 11
+60-69: 34
+70-79: 33
+80-89: 10
+90-99: 4
+
+Patients per study_type:
+ct thorax-abdomen-pelvis: 18
+ct polytrauma: 15
+ct thorax-neck: 12
+ct neck-thorax-abdomen-pelvis: 11
+ct angiography abdomen-pelvis: 11
+ct thorax: 11
+ct angiography thorax-abdomen-pelvis: 10
+ct pelvis: 5
+ct whole body: 5
+ct hip right: 3
+ct abdomen: 1
+
+Patients per pathology:
+no_pathology: 32
+tumor: 19
+vascular: 15
+trauma: 15
+inflammation: 12
+other: 5
+unclear: 3
+bleeding: 1
+
+Patients per study_type and pathology combination:
+ct abdomen | unclear: 1
+ct angiography abdomen-pelvis | bleeding: 1
+ct angiography abdomen-pelvis | no_pathology: 4
+ct angiography abdomen-pelvis | tumor: 1
+ct angiography abdomen-pelvis | vascular: 5
+ct angiography thorax-abdomen-pelvis | no_pathology: 2
+ct angiography thorax-abdomen-pelvis | vascular: 8
+ct hip right | inflammation: 1
+ct hip right | trauma: 2
+ct neck-thorax-abdomen-pelvis | inflammation: 1
+ct neck-thorax-abdomen-pelvis | no_pathology: 3
+ct neck-thorax-abdomen-pelvis | tumor: 7
+ct pelvis | inflammation: 1
+ct pelvis | trauma: 3
+ct pelvis | unclear: 1
+ct polytrauma | inflammation: 1
+ct polytrauma | no_pathology: 3
+ct polytrauma | trauma: 10
+ct polytrauma | unclear: 1
+ct thorax | inflammation: 4
+ct thorax | no_pathology: 6
+ct thorax | vascular: 1
+ct thorax-abdomen-pelvis | inflammation: 4
+ct thorax-abdomen-pelvis | no_pathology: 4
+ct thorax-abdomen-pelvis | other: 2
+ct thorax-abdomen-pelvis | tumor: 7
+ct thorax-abdomen-pelvis | vascular: 1
+ct thorax-neck | no_pathology: 8
+ct thorax-neck | other: 2
+ct thorax-neck | tumor: 2
+ct whole body | no_pathology: 2
+ct whole body | other: 1
+ct whole body | tumor: 2
