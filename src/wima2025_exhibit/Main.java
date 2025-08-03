@@ -101,8 +101,8 @@ public class Main {
   // Images and masks list
   public static final List<String> availableImages = new ArrayList<>();
   public static final String[] availableMasksTypes = { "_Overlay", "_Outline" };
-  public static final String[] availableMasksOptions = { "_Oversized", "_Wrong_mask", "_Undersized", "" }; // Empty
-                                                                                                           // string
+  public static final String[] availableMasksOptions = { "_Oversized", "_Wrong_mask", "_Undersized", "" }; // Empty string for correct mask
+  
   // image format
   public static final String image_format = ".png";
 
@@ -293,7 +293,7 @@ public class Main {
     // Reduce width to fit within screen
     textDescription.breite = 250; // max safe width: 1080 - 810 = 270
 
-    // Next button at bottom center
+    // Next button 
     buttonNext.positionX = screen_center_x; // 540 - 100 = 440
     buttonNext.positionY = start_y + 4 * vertical_spacing;
 
