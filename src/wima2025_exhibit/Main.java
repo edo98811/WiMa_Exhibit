@@ -36,7 +36,7 @@ class Player {
    * GameHistory objects
    * and the method to save the data to a file.
    */
-  public int age_group;
+  private int age_group;
   public String name;
   public String gender;
   public double score;
@@ -44,7 +44,7 @@ class Player {
   public List<GameRecord> gameHistory = new java.util.ArrayList<>();
 
   public Player(String name) {
-    this.age_group = 0;
+    this.age_group = 1;
     this.gender = "unknown";
     this.name = name;
     this.score = 0;
@@ -73,8 +73,24 @@ class Player {
     }
   }
 
+  public void increaseAge() {
+    if (age_group < 99) {
+      age_group++;
+    }
+  }
+
+  public void decreaseAge() {
+    if (age_group > 1) {
+      age_group++;
+    }
+  }
+
   public String generateAgeText() {
-    return "Wie alt bist du? " + age_group * 5 + " - " + (age_group + 1) * 5 + " Jahre";
+    // return "Wie alt Sind Sie " + age_group * 1 + " - " + (age_group + 1) * 1 + " Jahre";
+    if (age_group == 99) {
+      return "Wie alt Sind Sie? 99+ Jahre";
+    }
+    return "Wie alt Sind Sie? " + age_group + " Jahre";
   }
 }
 
@@ -92,8 +108,36 @@ public class Main {
   public static final int update_frequency = 50; // How often to update the game state in milliseconds
 
   // Possible names.. to add
-  public static final String[] possibleNames = { "Gutenberg", "Curie" };
-  public static final String[] possibleAdjectives = { "schnell", "klug" };
+  // 10 scientists/personalities (gender balanced, some related to Mainz)
+  public static final String[] possibleNames = {
+    "Gutenberg",    // Johannes Gutenberg (Mainz)
+    "Curie",        // Marie Curie (female)
+    "Einstein",     // Albert Einstein
+    "Hopper",       // Grace Hopper (female)
+    "Noether",      // Emmy Noether (female, mathematician)
+    "Lavoisier",    // Antoine Lavoisier
+    "Kästner",      // Erich Kästner (gender neutral)
+    "Boehringer",   // Albert Boehringer
+    "Schott",       // Otto Schott
+    "Meitner",      // Lise Meitner (female physicist)
+    "Goeppert",     // Maria Goeppert Mayer (female physicist)
+    "Franklin",     // Rosalind Franklin (female scientist)
+    "Lovelace"      // Ada Lovelace (female mathematician)
+  };
+
+  // 10 adjectives (gender neutral, positive)
+  public static final String[] possibleAdjectives = {
+    "klug",         // smart
+    "schnell",      // fast
+    "kreativ",      // creative
+    "mutig",        // brave
+    "freundlich",   // friendly
+    "neugierig",    // curious
+    "geduldig",     // patient
+    "witzig",       // witty
+    "fleißig",      // diligent
+    "ruhig"         // calm
+  };
 
   // Define spielfeld
   public static final Spielfeld spielfeld = new Spielfeld();
@@ -107,14 +151,17 @@ public class Main {
   public static final String image_format = ".png";
 
   // Constants for layout
-  public static final int screen_center_x = 540;
+  public static final int screen_center_x = 700;
   public static final int button_width = 200;
   public static final int button_height = 100;
   public static final int start_y = 200;
-  public static final int vertical_spacing = 120;
+  public static final int vertical_spacing = 150;
   public static final int checkbox_size = 50;
   public static final int image_width = 113; // This can be adjusted based on the actual image size
   public static final int image_height = 202;
+
+  public static final int start_x = screen_center_x - 400;
+  public static final int end_x = screen_center_x + 400;
 
   // Screen 1
   public static final Spielobjekt agePlus = new Spielobjekt();
@@ -165,10 +212,16 @@ public class Main {
     ageMinus.höhe = checkbox_size;
 
     // Spielobjekt ageText = new Spielobjekt();
-    ageText.text = "Wie alt bist du? 0 - 5 Jahre";
-    ageText.textgrosse = 40f;
+    ageText.text = "Wie alt sind Sie? 0 - 5 Jahre";
+    ageText.textgrosse = 30f;
     ageText.breite = 400;
     ageText.höhe = 50;
+
+    // Spielobjekt genderText = new Spielobjekt();
+    genderText.text = "Wie ist Ihr Geschlecht?";
+    genderText.textgrosse = 30f;
+    genderText.breite = 400;
+    genderText.höhe = 50;
 
     // Spielobjekt genderF = new Spielobjekt();
     genderF.bildname = "graphics/button_female_unselected.png";
@@ -195,7 +248,7 @@ public class Main {
 
     // Spielobjekt medicalTrainingText = new Spielobjekt();
     medicalTrainingText.text = "Haben Sie eine medizinische Ausbildung?";
-    medicalTrainingText.textgrosse = 20f;
+    medicalTrainingText.textgrosse = 30f;
     medicalTrainingText.breite = checkbox_size;
     medicalTrainingText.höhe = checkbox_size;
 
@@ -206,37 +259,37 @@ public class Main {
 
     // Screen 1 positions
     // Age Text
-    ageText.positionX = screen_center_x - 300;
-    ageText.positionY = start_y + 30;
+    ageText.positionX = start_x;
+    ageText.positionY = start_y + 1 * vertical_spacing;
 
     // Age Minus Button 
-    ageMinus.positionX = screen_center_x + 450;
-    ageMinus.positionY = start_y;
+    ageMinus.positionX = end_x - checkbox_size - 100;
+    ageMinus.positionY = start_y + 1 * vertical_spacing;
 
     // Age Plus Button
-    agePlus.positionX = screen_center_x + 550;
-    agePlus.positionY = start_y;
+    agePlus.positionX = end_x - checkbox_size;
+    agePlus.positionY = start_y + 1 * vertical_spacing;
 
     // Gender Text
-    // genderText.positionX = screen_center_x - button_width / 2;
-    // genderText.positionY = start_y + 2 * vertical_spacing;
+    genderText.positionX = start_x;
+    genderText.positionY = start_y + 2 * vertical_spacing;
 
     // Gender Buttons
-    genderF.positionX = screen_center_x - 20 - button_width;
-    genderF.positionY = start_y + vertical_spacing;
+    genderF.positionX = end_x - 40 - 3 * button_width;
+    genderF.positionY = start_y + 2 * vertical_spacing;
 
-    genderM.positionX = screen_center_x;
-    genderM.positionY = start_y + vertical_spacing;
+    genderM.positionX = end_x - 20 - 2 * button_width;
+    genderM.positionY = start_y + 2 * vertical_spacing;
 
-    genderD.positionX = screen_center_x + 20 + button_width;
-    genderD.positionY = start_y + vertical_spacing;
+    genderD.positionX = end_x - button_width;
+    genderD.positionY = start_y + 2 * vertical_spacing;
 
     // Medical Training Text
-    medicalTrainingText.positionX = screen_center_x - 300;
-    medicalTrainingText.positionY = start_y + 3 * vertical_spacing + 30;
+    medicalTrainingText.positionX = start_x;
+    medicalTrainingText.positionY = start_y + 3 * vertical_spacing;
 
     // Checkbox
-    medicalTrainingCheckBox.positionX = screen_center_x + 220;
+    medicalTrainingCheckBox.positionX = end_x - checkbox_size;
     medicalTrainingCheckBox.positionY = start_y + 3 * vertical_spacing;
 
     // Start Button
@@ -380,13 +433,11 @@ public class Main {
         // Screen 1
         // Select and show age
         if (isSpielobjektBeiMaus(agePlus)) {
-          currentPlayer.age_group++;
+          currentPlayer.increaseAge();
           ageText.text = currentPlayer.generateAgeText();
         }
         if (isSpielobjektBeiMaus(ageMinus)) {
-          if (currentPlayer.age_group > 0) {
-            currentPlayer.age_group--;
-          }
+          currentPlayer.decreaseAge();
           ageText.text = currentPlayer.generateAgeText();
         }
 
@@ -427,7 +478,7 @@ public class Main {
 
         // Start the game
         if (isSpielobjektBeiMaus(buttonStart)) {
-          if (!(currentPlayer.age_group == 0 || currentPlayer.gender.equals("unknown"))) {
+          if (!(currentPlayer.gender.equals("unknown"))) {
 
             setScreen(2);
             setRandomImageAndMask(); // Set a random image and mask for the game
@@ -476,7 +527,7 @@ public class Main {
         }
       } else {
 
-        // Reset the   pressed flag if the mouse is released
+        // Reset the pressed flag if the mouse is released
         already_pressed = false;
       }
 
@@ -520,8 +571,9 @@ public class Main {
 
   private static Player newGame() {
 
+    Player player = new Player(possibleAdjectives[(int) (Math.random() * possibleAdjectives.length)] + possibleNames[(int) (Math.random() * possibleNames.length)]);
     // Reset the screen 1 information
-    ageText.text = "Wie alt bist du? 0 - 5 Jahre";
+    ageText.text = player.generateAgeText();
     genderF.bildname = "graphics/button_female_unselected.png";
     genderM.bildname = "graphics/button_male_unselected.png";
     genderD.bildname = "graphics/button_divers_unselected.png";
@@ -530,7 +582,7 @@ public class Main {
     // Set screen to 1
     setScreen(1);
 
-    return new Player(possibleAdjectives[(int) (Math.random() * possibleAdjectives.length)] + possibleNames[(int) (Math.random() * possibleNames.length)]);
+    return player;
   }
 
   private static void setScreen(int target_screen) {
