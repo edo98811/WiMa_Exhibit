@@ -1,96 +1,34 @@
 package wima2025_exhibit;
 
 import java.awt.Color;
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
-class GameRecord {
-  /**
-   * Represents a record of a game played by a player.
-   * Contains information about the image, mask, whether the guess was correct,
-   * and the score.
-   */
+class UniqueNameGenerator {
+  private final List<String> allCombinations;
+  private int currentIndex = 0;
 
-  public String image;
-  public String mask;
-  public boolean correctlyGuessed;
-  double score;
-
-  public GameRecord(String image, String mask, boolean correctlyGuessed, double score) {
-    this.image = image;
-    this.mask = mask;
-    this.correctlyGuessed = correctlyGuessed;
-    this.score = score;
-  }
-
-  @Override
-  public String toString() {
-    return image + "," + mask + "," + correctlyGuessed + "," + score;
-  }
-}
-
-class Player {
-  /**
-   * Represents a player
-   * Stores player age_group, name, gender, score, medical training, a list of
-   * GameHistory objects
-   * and the method to save the data to a file.
-   */
-  private int age_group;
-  public String name;
-  public String gender;
-  public double score;
-  public boolean medical_training;
-  public List<GameRecord> gameHistory = new java.util.ArrayList<>();
-
-  public Player(String name) {
-    this.age_group = 1;
-    this.gender = "unknown";
-    this.name = name;
-    this.score = 0;
-    this.medical_training = false;
-  }
-
-  public void addGameRecord(String image, String mask, boolean correctlyGuessed, double score) {
-    gameHistory.add(new GameRecord(image, mask, correctlyGuessed, score));
-  }
-
-  public void saveToFile(String filename) {
-    System.out.println("Saving player data to " + filename);
-    try (java.io.PrintWriter writer = new java.io.PrintWriter(new java.io.FileWriter(filename, true))) {
-
-      // Write player info once
-      writer.println("Player," + name + "," + gender + "," + age_group + "," + medical_training + "," + score);
-
-      // Write each game record
-      for (GameRecord record : gameHistory) {
-        writer.println("Game," + record);
+  public UniqueNameGenerator(String[] adjectives, String[] names) {
+    // Generate all combinations
+    List<String> combinations = new ArrayList<>();
+    for (String adj : adjectives) {
+      for (String name : names) {
+        combinations.add(adj + name);
       }
-
-      writer.println();
-    } catch (java.io.IOException e) {
-      System.err.println("Error saving player data: " + e.getMessage());
     }
+
+    // Shuffle to randomize
+    Collections.shuffle(combinations);
+
+    // Store as iterator
+    this.allCombinations = combinations;
   }
 
-  public void increaseAge() {
-    if (age_group < 99) {
-      age_group++;
+  public String getUniqueName() {
+    if (currentIndex < allCombinations.size()) {
+      return allCombinations.get(currentIndex++);
+    } else {
+      throw new RuntimeException("No more unique names available!");
     }
-  }
-
-  public void decreaseAge() {
-    if (age_group > 1) {
-      age_group++;
-    }
-  }
-
-  public String generateAgeText() {
-    // return "Wie alt Sind Sie " + age_group * 1 + " - " + (age_group + 1) * 1 + " Jahre";
-    if (age_group == 99) {
-      return "Wie alt Sind Sie? 99+ Jahre";
-    }
-    return "Wie alt Sind Sie? " + age_group + " Jahre";
   }
 }
 
@@ -102,56 +40,48 @@ public class Main {
    */
 
   // Constants
-  public static final double max_game_time = 30.0; // Maximum game time in seconds
-  public static final String fileName = "game1.txt"; // File name for saving game data
-  public static final int repetitions_per_session = 2; // Number of games per player
-  public static final int update_frequency = 50; // How often to update the game state in milliseconds
-
-  // Possible names.. to add
-  // 10 scientists/personalities (gender balanced, some related to Mainz)
-  public static final String[] possibleNames = {
-    "Gutenberg",    // Johannes Gutenberg (Mainz)
-    "Curie",        // Marie Curie (female)
-    "Einstein",     // Albert Einstein
-    "Hopper",       // Grace Hopper (female)
-    "Noether",      // Emmy Noether (female, mathematician)
-    "Lavoisier",    // Antoine Lavoisier
-    "Kästner",      // Erich Kästner (gender neutral)
-    "Boehringer",   // Albert Boehringer
-    "Schott",       // Otto Schott
-    "Meitner",      // Lise Meitner (female physicist)
-    "Goeppert",     // Maria Goeppert Mayer (female physicist)
-    "Franklin",     // Rosalind Franklin (female scientist)
-    "Lovelace"      // Ada Lovelace (female mathematician)
-  };
-
-  // 10 adjectives (gender neutral, positive)
-  public static final String[] possibleAdjectives = {
-    "klug",         // smart
-    "schnell",      // fast
-    "kreativ",      // creative
-    "mutig",        // brave
-    "freundlich",   // friendly
-    "neugierig",    // curious
-    "geduldig",     // patient
-    "witzig",       // witty
-    "fleißig",      // diligent
-    "ruhig"         // calm
-  };
+  public static final int repetitions_per_session = 2; // Number of games per session
+  public static final int update_frequency = 40; // How often to update the game state in milliseconds
+  public static final int sessionIdentifier = 1;
 
   // Define spielfeld
   public static final Spielfeld spielfeld = new Spielfeld();
 
-  // Images and masks list
-  public static final List<String> availableImages = new ArrayList<>();
-  public static final String[] availableMasksTypes = { "_Overlay", "_Outline" };
-  public static final String[] availableMasksOptions = { "_Oversized", "_Wrong_mask", "_Undersized", "" }; // Empty string for correct mask
-  
-  // image format
-  public static final String image_format = ".png";
+  // Possible names.. to add
+  // 10 scientists/personalities (gender balanced, some related to Mainz)
+  public static final String[] possibleNames = {
+      "Gutenberg", // Johannes Gutenberg (Mainz)
+      "Curie", // Marie Curie (female)
+      "Einstein", // Albert Einstein
+      "Hopper", // Grace Hopper (female)
+      "Noether", // Emmy Noether (female, mathematician)
+      "Lavoisier", // Antoine Lavoisier
+      "Kästner", // Erich Kästner (gender neutral)
+      "Boehringer", // Albert Boehringer
+      "Schott", // Otto Schott
+      "Meitner", // Lise Meitner (female physicist)
+      "Goeppert", // Maria Goeppert Mayer (female physicist)
+      "Franklin", // Rosalind Franklin (female scientist)
+      "Lovelace" // Ada Lovelace (female mathematician)
+  };
+
+  // 10 adjectives (gender neutral, positive)
+  public static final String[] possibleAdjectives = {
+      "klug", // smart
+      "schnell", // fast
+      "kreativ", // creative
+      "mutig", // brave
+      "freundlich", // friendly
+      "neugierig", // curious
+      "geduldig", // patient
+      "witzig", // witty
+      "fleißig", // diligent
+      "ruhig" // calm
+  };
+  private static final UniqueNameGenerator nameGenerator = new UniqueNameGenerator(possibleAdjectives, possibleNames);
 
   // Constants for layout
-  public static final int screen_center_x = 700;
+  public static final int screen_center_x = 720;
   public static final int button_width = 200;
   public static final int button_height = 100;
   public static final int start_y = 200;
@@ -160,10 +90,11 @@ public class Main {
   public static final int image_width = 113; // This can be adjusted based on the actual image size
   public static final int image_height = 202;
 
-  public static final int start_x = screen_center_x - 400;
-  public static final int end_x = screen_center_x + 400;
+  public static final int start_x = screen_center_x - 500;
+  public static final int end_x = screen_center_x + 500;
 
   // Screen 1
+  public static final Spielobjekt nameText = new Spielobjekt();
   public static final Spielobjekt agePlus = new Spielobjekt();
   public static final Spielobjekt ageMinus = new Spielobjekt();
   public static final Spielobjekt ageText = new Spielobjekt();
@@ -193,7 +124,7 @@ public class Main {
   public static final Spielobjekt dankeText = new Spielobjekt();
 
   // Timer
-  public static double elapsed_time = 0.0f; // Placeholder for elapsed time
+  public static float elapsed_time = 0.0f; // Placeholder for elapsed time
 
   // Screen tracker
   public static int current_screen = 0;
@@ -212,16 +143,16 @@ public class Main {
     ageMinus.höhe = checkbox_size;
 
     // Spielobjekt ageText = new Spielobjekt();
+    nameText.text = "";
+    nameText.textgrosse = 30f;
+
+    // Spielobjekt ageText = new Spielobjekt();
     ageText.text = "Wie alt sind Sie? 0 - 5 Jahre";
     ageText.textgrosse = 30f;
-    ageText.breite = 400;
-    ageText.höhe = 50;
 
     // Spielobjekt genderText = new Spielobjekt();
     genderText.text = "Wie ist Ihr Geschlecht?";
     genderText.textgrosse = 30f;
-    genderText.breite = 400;
-    genderText.höhe = 50;
 
     // Spielobjekt genderF = new Spielobjekt();
     genderF.bildname = "graphics/button_female_unselected.png";
@@ -258,17 +189,21 @@ public class Main {
     buttonStart.höhe = button_height;
 
     // Screen 1 positions
+    // Name Text
+    nameText.positionX = start_x + 250;
+    nameText.positionY = start_y;
+    nameText.textfarbe = Color.RED;
     // Age Text
     ageText.positionX = start_x;
     ageText.positionY = start_y + 1 * vertical_spacing;
 
-    // Age Minus Button 
+    // Age Minus Button
     ageMinus.positionX = end_x - checkbox_size - 100;
-    ageMinus.positionY = start_y + 1 * vertical_spacing;
+    ageMinus.positionY = start_y + 1 * vertical_spacing - checkbox_size / 2 - 15;
 
     // Age Plus Button
     agePlus.positionX = end_x - checkbox_size;
-    agePlus.positionY = start_y + 1 * vertical_spacing;
+    agePlus.positionY = start_y + 1 * vertical_spacing - checkbox_size / 2 - 15;
 
     // Gender Text
     genderText.positionX = start_x;
@@ -276,13 +211,13 @@ public class Main {
 
     // Gender Buttons
     genderF.positionX = end_x - 40 - 3 * button_width;
-    genderF.positionY = start_y + 2 * vertical_spacing;
+    genderF.positionY = start_y + 2 * vertical_spacing - button_height / 2 - 15;
 
     genderM.positionX = end_x - 20 - 2 * button_width;
-    genderM.positionY = start_y + 2 * vertical_spacing;
+    genderM.positionY = start_y + 2 * vertical_spacing - button_height / 2 - 15;
 
     genderD.positionX = end_x - button_width;
-    genderD.positionY = start_y + 2 * vertical_spacing;
+    genderD.positionY = start_y + 2 * vertical_spacing - button_height / 2 - 15;
 
     // Medical Training Text
     medicalTrainingText.positionX = start_x;
@@ -290,18 +225,16 @@ public class Main {
 
     // Checkbox
     medicalTrainingCheckBox.positionX = end_x - checkbox_size;
-    medicalTrainingCheckBox.positionY = start_y + 3 * vertical_spacing;
+    medicalTrainingCheckBox.positionY = start_y + 3 * vertical_spacing - checkbox_size / 2 - 15;
 
     // Start Button
-    buttonStart.positionX = screen_center_x;
+    buttonStart.positionX = screen_center_x - button_width / 2;
     buttonStart.positionY = start_y + 4 * vertical_spacing;
 
     // Screen 2
     // Spielobjekt textDescription = new Spielobjekt();
     textDescription.text = "Task beschreibung...";
     textDescription.textgrosse = 30f;
-    textDescription.breite = 400;
-    textDescription.höhe = 100;
 
     // Spielobjekt arrowRight = new Spielobjekt();
     arrowRight.bildname = "graphics/arrow_right.png";
@@ -346,7 +279,7 @@ public class Main {
     // Reduce width to fit within screen
     textDescription.breite = 250; // max safe width: 1080 - 810 = 270
 
-    // Next button 
+    // Next button
     buttonNext.positionX = screen_center_x; // 540 - 100 = 440
     buttonNext.positionY = start_y + 4 * vertical_spacing;
 
@@ -403,12 +336,21 @@ public class Main {
 
     // Screen 4
     dankeText.text = "Danke für deine Teilnahme!\nDrücke den linken Pfeil für ein neues Spiel.";
-    dankeText.positionX = screen_center_x - 200;
+    dankeText.positionX = start_x;
     dankeText.positionY = 500;
 
     // Setup the game
-    loadImagesAndMasks();
-    Player currentPlayer = newGame();
+    ImageManager imageManager = new ImageManager();
+    PlayerInfo currentPlayer = newPlayer();  // Create a new player object
+    SessionRecord sessionRecord = new SessionRecord(sessionIdentifier);
+    HashMap<Long, GameRecord> gameRecords = new HashMap<>(); // Store game records that then will be saved to a csv
+    Long gameCount = sessionRecord.getSessionIdentifier(); // Counter for games played
+    image.bildname = "images/heart.png"; // Placeholder image
+    nameText.text = "Ihr Name ist: " + currentPlayer.getName();
+
+    int currentMaskId = 0; // Placeholder for current mask id
+    imageManager.readImages(); // Load images from CSV file
+
     boolean timer = false;
     int current_repetition = 0; // Placeholder for current game number
 
@@ -418,9 +360,12 @@ public class Main {
     // Hauptschleife
     while (true) {
 
-      // Secret button to start a new game
-      if (spielfeld.linksGedrückt) {
-        currentPlayer = newGame();
+      // Conditions that make the game restart
+      if (spielfeld.linksGedrückt || (elapsed_time >= GameRecord.getMaxTime() && timer)) {
+        gameRecords = new HashMap<>();
+        timer = false; // Stop the timer if time is up
+        currentPlayer = newPlayer();
+        nameText.text = "Ihr Name ist: " + currentPlayer.getName();
         current_repetition = 0;
       }
 
@@ -443,21 +388,21 @@ public class Main {
 
         // Update Gender
         if (isSpielobjektBeiMaus(genderD)) {
-          currentPlayer.gender = "D";
+          currentPlayer.setGender("D");
 
           genderF.bildname = "graphics/button_female_unselected.png";
           genderM.bildname = "graphics/button_male_unselected.png";
           genderD.bildname = "graphics/button_divers_selected.png";
         }
         if (isSpielobjektBeiMaus(genderM)) {
-          currentPlayer.gender = "M";
+          currentPlayer.setGender("M");
 
           genderF.bildname = "graphics/button_female_unselected.png";
           genderD.bildname = "graphics/button_divers_unselected.png";
           genderM.bildname = "graphics/button_male_selected.png";
         }
         if (isSpielobjektBeiMaus(genderF)) {
-          currentPlayer.gender = "F";
+          currentPlayer.setGender("F");
 
           genderM.bildname = "graphics/button_male_unselected.png";
           genderD.bildname = "graphics/button_divers_unselected.png";
@@ -467,21 +412,27 @@ public class Main {
         // Training in medicine
         if (isSpielobjektBeiMaus(medicalTrainingCheckBox)) {
 
-          if (currentPlayer.medical_training == false) {
+          if (currentPlayer.getMedicalTraining() == false) {
             medicalTrainingCheckBox.bildname = "graphics/checkbox_checked.png";
-            currentPlayer.medical_training = true;
+            currentPlayer.setMedicalTraining(true);
           } else {
             medicalTrainingCheckBox.bildname = "graphics/checkbox_unchecked.png";
-            currentPlayer.medical_training = false;
+            currentPlayer.setMedicalTraining(false);
           }
         }
 
         // Start the game
         if (isSpielobjektBeiMaus(buttonStart)) {
-          if (!(currentPlayer.gender.equals("unknown"))) {
+          if (!Objects.equals(currentPlayer.getGender(), "")) {
+
+            System.out.println("Starting game with player: " + currentPlayer.getGender() + " " + currentPlayer.getName()
+                + ", Age: " + currentPlayer.generateAgeText() + ", Medical Training: "
+                + currentPlayer.getMedicalTraining());
 
             setScreen(2);
-            setRandomImageAndMask(); // Set a random image and mask for the game
+            currentMaskId = imageManager.getRandomImage(); // Get a random mask id
+            String path = imageManager.getImagePath(currentMaskId); // Get the path for the image
+            imageSegmented.bildname = path; // Set the image path
 
           }
 
@@ -497,33 +448,35 @@ public class Main {
         }
 
         // Logic for screen 3
-        if (isSpielobjektBeiMaus(buttonJa)) {
+        if (isSpielobjektBeiMaus(buttonJa) || isSpielobjektBeiMaus(buttonNein)) {
+
           setScreen(2);
           timer = false;
-          current_repetition++;
 
-          currentPlayer.score += computeScore(isMaskCorrect(imageSegmented.bildname)); // Increment score if the mask is
+          // Save the game record
+          gameRecords.put(gameCount, new GameRecord(
+              currentMaskId,
+              isSpielobjektBeiMaus(buttonJa) ? true : false,
+              imageManager.isMaskCorrect(currentMaskId),
+              elapsed_time,
+              currentPlayer.getName()));
 
-          // Add game record with the current image and maskÍ
-          currentPlayer.addGameRecord(image.bildname, imageSegmented.bildname, isMaskCorrect(imageSegmented.bildname),
-              computeScore(!isMaskCorrect(imageSegmented.bildname)));
+          gameCount++; // Increment the game count
+          current_repetition++; // End of session logic, we want to save data only on peole who complete or on
+                                // all
 
-          setRandomImageAndMask();
-        }
+          if (current_repetition >= repetitions_per_session) {
 
-        if (isSpielobjektBeiMaus(buttonNein)) {
-          setScreen(2);
-          timer = false;
-          current_repetition++;
+            setScreen(4);
+            current_repetition = 0; // Reset game count for the next session
 
-          currentPlayer.score += computeScore(!isMaskCorrect(imageSegmented.bildname)); // Increment score if the mask
-                                                                                        // is not correct
+            // Save data to files
+            currentPlayer.saveToCSV();
+            sessionRecord.addGames(gameRecords);
+            sessionRecord.updateScores();
+            sessionRecord.saveToCSV();
+          }
 
-          // Add game record with the current image and mask
-          currentPlayer.addGameRecord(image.bildname, imageSegmented.bildname, !isMaskCorrect(imageSegmented.bildname),
-              computeScore(!isMaskCorrect(imageSegmented.bildname)));
-
-          setRandomImageAndMask();
         }
       } else {
 
@@ -537,24 +490,7 @@ public class Main {
         elapsed_time += update_frequency / 1000f; // Update the loop time (update frequency in seconds)
 
         // Update timer display
-        timerText.text = String.format("Timer: %.1f", max_game_time - elapsed_time);
-
-        // Check if time is up (e.g., after 30 seconds)
-        if (elapsed_time >= max_game_time) {
-          timer = false; // Stop the timer
-          currentPlayer = newGame(); // Reset the game for the next player
-          continue; // Skip the rest of the loop
-        }
-      }
-
-      // End of session logic
-      if (current_repetition >= repetitions_per_session) {
-
-        setScreen(4);
-        current_repetition = 0; // Reset game count for the next session
-
-        // Save player data to file
-        currentPlayer.saveToFile(fileName);
+        timerText.text = String.format("Timer: %.1f", GameRecord.getMaxTime() - elapsed_time);
       }
 
       // Das Spielfeld neu zeichnen
@@ -569,11 +505,11 @@ public class Main {
     elapsed_time = 0.0f; // Reset elapsed time
   }
 
-  private static Player newGame() {
+  private static PlayerInfo newPlayer() {
+    // Create a new game session
+    String playerName = nameGenerator.getUniqueName();
 
-    Player player = new Player(possibleAdjectives[(int) (Math.random() * possibleAdjectives.length)] + possibleNames[(int) (Math.random() * possibleNames.length)]);
     // Reset the screen 1 information
-    ageText.text = player.generateAgeText();
     genderF.bildname = "graphics/button_female_unselected.png";
     genderM.bildname = "graphics/button_male_unselected.png";
     genderD.bildname = "graphics/button_divers_unselected.png";
@@ -581,6 +517,7 @@ public class Main {
 
     // Set screen to 1
     setScreen(1);
+    PlayerInfo player = new PlayerInfo(playerName);
 
     return player;
   }
@@ -621,8 +558,7 @@ public class Main {
   }
 
   private static void deleteObjScreen1() {
-
-    // Start with game screen 1
+    spielfeld.entfernen(nameText);
     spielfeld.entfernen(agePlus);
     spielfeld.entfernen(ageMinus);
     spielfeld.entfernen(ageText);
@@ -657,6 +593,7 @@ public class Main {
 
   private static void addObjsScreen1() {
 
+    spielfeld.hinzufügen(nameText);
     spielfeld.hinzufügen(agePlus);
     spielfeld.hinzufügen(ageMinus);
     spielfeld.hinzufügen(ageText);
@@ -696,73 +633,6 @@ public class Main {
     spielfeld.hinzufügen(dankeText);
 
     current_screen = 4; // Update current screen to 4
-  }
-
-  private static void loadImagesAndMasks() {
-
-    java.io.File imageFolder = new java.io.File("src/wima2025_exhibit/images");
-
-    if (imageFolder.exists() && imageFolder.isDirectory()) {
-      for (java.io.File file : imageFolder.listFiles()) {
-        if (file.isFile() && (file.getName().endsWith(image_format))) {
-          availableImages.add("images/" + file.getName());
-        }
-      }
-    }
-
-    // What are the available images and masks?
-    System.out.println("Available images: " + availableImages);
-
-    // If there is a problem with finding the images dont start
-    if (availableImages.isEmpty()) {
-      throw new IllegalStateException("Images are not available.");
-    }
-  }
-
-  // To check if the mask is correct, now the logic works with images names you
-  // gave me
-  private static boolean isMaskCorrect(String maskName) {
-    // Check if mask contains any of the incorrect options
-    for (String option : availableMasksOptions) {
-      if (maskName.contains(option)) {
-        return false; // Contains incorrect option, so mask is not correct
-      }
-    }
-    return true; // Doesn't contain any incorrect options, so mask is correct
-  }
-
-  private static void setRandomImageAndMask() {
-
-    // Get random image
-    String selectedImage = availableImages.get((int) (Math.random() * availableImages.size()));
-
-    // Combine image name with mask suffix to get mask
-    String imageBaseName = selectedImage.substring(selectedImage.lastIndexOf('/') + 1, selectedImage.lastIndexOf('.'));
-    String selectedMask = "masks/" + imageBaseName
-        + availableMasksTypes[(int) (Math.random() * availableMasksTypes.length)]
-        + availableMasksOptions[(int) (Math.random() * availableMasksOptions.length)]
-        + image_format;
-
-    System.out.println("Selected image: " + selectedImage);
-    System.out.println("Selected mask: " + selectedMask);
-
-    // Check if the image exists
-    if (!java.nio.file.Files.exists(java.nio.file.Paths.get("src/wima2025_exhibit/" + selectedMask))) {
-      throw new IllegalStateException("A mask is not available: src/wima2025_exhibit/" + selectedMask);
-    }
-
-    // Set the images
-    image.bildname = selectedImage;
-    imageSegmented.bildname = selectedMask;
-  }
-
-  // logic to implement
-  private static double computeScore(boolean correct) {
-    if (correct) {
-      return 1.0; // Correct answer gives full score
-    } else {
-      return 0.0; // Incorrect answer gives no score
-    }
   }
 
   private static boolean isSpielobjektBeiMaus(Spielobjekt spielobjekt) {

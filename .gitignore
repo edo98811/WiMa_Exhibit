@@ -45,3 +45,8 @@ local.properties
 
 # Mac specific
 .DS_Store
+
+# Results 
+*.csv
+*old*
+
