@@ -37,10 +37,8 @@ public class ImageManager {
 
   private static int LINE_LENGTH = 7; // Number of columns in the CSV file
 
-  /**
-   * Reads image data from the CSV file and populates the imagesById map.
-   * Each line is parsed and stored with the image id as the key.
-   */
+  //Reads image data from the CSV file and populates the imagesById map.
+  //Each line is parsed and stored with the image id as the key.
   public void readImages() {
     try {
       Files.lines(Paths.get(csvPath))
@@ -59,11 +57,8 @@ public class ImageManager {
     }
   }
 
-  /**
-   * Returns the id of a random image from the loaded images.
-   * 
-   * @return random image id, or 0 if no images are loaded
-   */
+  
+  // Returns the id of a random image from the loaded images.
   public int getRandomImage() {
     if (imagesById.isEmpty())
       return 0;
@@ -74,12 +69,8 @@ public class ImageManager {
     return randomKey; // Return the id of the random image
   }
 
-  /**
-   * Returns the mask path of the image with the given id.
-   *
-   * @param id image id
-   * @return mask path as a String, or null if not found
-   */
+  
+  // Returns the mask path of the image with the given id.
   public String getMaskPath(int id) {
     ArrayList<String> imageData = imagesById.get(id);
     if (imageData == null || imageData.size() < 2) {
@@ -88,12 +79,8 @@ public class ImageManager {
     return imageData.get(1); // mask path is the second element after id
   }
 
-  /**
-   * Returns the file path of the image with the given id.
-   * 
-   * @param id image id
-   * @return image path as a String, or null if not found
-   */
+  
+  // Returns the file path of the image with the given id.
   public String getImagePath(int id) {
     ArrayList<String> imageData = imagesById.get(id);
     if (imageData == null || imageData.isEmpty()) {
@@ -104,12 +91,8 @@ public class ImageManager {
 
 
 
-  /**
-   * Checks if the mask for the given image id is marked as correct.
-   * 
-   * @param id image id
-   * @return true if mask is correct, false otherwise
-   */
+
+  // Checks if the mask for the given image id is marked as correct.
   public boolean isMaskCorrect(int id) {
     ArrayList<String> imageData = imagesById.get(id);
     if (imageData == null || imageData.size() < 5) {
@@ -118,14 +101,9 @@ public class ImageManager {
     return Boolean.parseBoolean(imageData.get(4)); // 'correct' is the last element
   }
 
-  /**
-   * Determines if the user's guess (buttonPressed) matches the actual correctness
-   * of the mask.
-   * 
-   * @param buttonPressed user's guess (true if they think mask is correct)
-   * @param maskId        id of the mask/image
-   * @return true if guess is correct, false otherwise
-   */
+
+  // Determines if the user's guess (buttonPressed) matches the actual correctness
+  // of the mask.
   public boolean isGuessCorrect(boolean buttonPressed, int maskId) {
     ArrayList<String> imageData = imagesById.get(maskId);
     boolean correctMask = Boolean.parseBoolean(imageData.get(4)); // 'correct' is the last element
