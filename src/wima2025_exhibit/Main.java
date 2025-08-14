@@ -137,7 +137,7 @@ public class Main {
     final int checkbox_size = 50;
 
     final int image_height = 700;
-    final int image_width = 500 ; 
+    final int image_width = 500;
 
     final int start_x = screen_center_x - 500;
     final int end_x = screen_center_x + 500;
@@ -444,11 +444,12 @@ public class Main {
                                        // can filter based on who actually finished the game
 
             setScreen(2);
-            currentMaskId = imageManager.getRandomImage(); // Get a random mask id
-            String maskPath = imageManager.getMaskPath(currentMaskId); // Get the path for the image
-            String ImagePath = imageManager.getImagePath(currentMaskId); // Get the path for the image
-            imageSegmented.bildname = maskPath; // Set the image path
-            image.bildname = ImagePath; // Set the image path for the second screen
+            currentMaskId = findNewImage(); // Get a new random image id
+            // currentMaskId = imageManager.getRandomImage(); // Get a random mask id
+            // String maskPath = imageManager.getMaskPath(currentMaskId); // Get the path for the image
+            // String ImagePath = imageManager.getImagePath(currentMaskId); // Get the path for the image
+            // imageSegmented.bildname = maskPath; // Set the image path
+            // image.bildname = ImagePath; // Set the image path for the second screen
 
           }
 
@@ -481,6 +482,8 @@ public class Main {
 
           round.uniqueID(); // Generate a unique ID for the round
           round.saveToCSV(); // Save the record to a CSV file for each round completed
+          
+          currentMaskId = findNewImage();
 
           // gameCount++; // Increment the game count
           current_repetition++; // End of session logic
@@ -521,6 +524,21 @@ public class Main {
     }
   }
 
+  private static int findNewImage() {
+    // Get a new random image id
+    ImageManager imageManager = new ImageManager();
+    int newMaskId = imageManager.getRandomImage();
+
+    // Get the paths for the new image and mask
+    String maskPath = imageManager.getMaskPath(newMaskId);
+    String imagePath = imageManager.getImagePath(newMaskId);
+
+    // Update the images
+    imageSegmented.bildname = maskPath;
+    image.bildname = imagePath;
+
+    return newMaskId;
+  }
   private static PlayerRecord newPlayer() {
     // Create a new game session
     String playerName = nameGenerator.getUniqueName();
