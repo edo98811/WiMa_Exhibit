@@ -11,7 +11,7 @@
  * age (int)                - age of the player
  * 
  * Example CSV line:
- * ,1717691234567, John Doe,M,true,25
+ * 1717691234567,John Doe,M,true,25
  *
  * Each row in the CSV represents a single player record.
  */
