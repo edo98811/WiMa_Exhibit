@@ -2,6 +2,8 @@ package wima2025_exhibit;
 
 import java.awt.Color;
 import java.util.*;
+import java.awt.Dimension;
+import java.awt.Toolkit;
 
 class UniqueNameGenerator {
   private final List<String> allCombinations;
@@ -80,18 +82,7 @@ public class Main {
   };
   private static final UniqueNameGenerator nameGenerator = new UniqueNameGenerator(possibleAdjectives, possibleNames);
 
-  // Constants for layout
-  public static final int screen_center_x = 720;
-  public static final int button_width = 200;
-  public static final int button_height = 100;
-  public static final int start_y = 200;
-  public static final int vertical_spacing = 150;
-  public static final int checkbox_size = 50;
-  public static final int image_width = 113; // This can be adjusted based on the actual image size
-  public static final int image_height = 202;
-
-  public static final int start_x = screen_center_x - 500;
-  public static final int end_x = screen_center_x + 500;
+  // Get screen size for adaptive layout
 
   // Screen 1
   public static final Spielobjekt nameText = new Spielobjekt();
@@ -131,6 +122,25 @@ public class Main {
 
   public static void main(String[] args) {
 
+    // Get screen size for adaptive layout
+    Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    final int screen_width = (int) screenSize.getWidth();
+    final int screen_height = (int) screenSize.getHeight();
+
+    // Constants for layout
+    final int screen_center_x = screen_width / 2;
+    final int vertical_spacing = screen_height / 7;
+    final int start_y = screen_height / 6;
+
+    final int button_width = 200;
+    final int button_height = 100;
+    final int checkbox_size = 50;
+
+    final int image_height = 700;
+    final int image_width = 500 ; 
+
+    final int start_x = screen_center_x - 500;
+    final int end_x = screen_center_x + 500;
     // Screen1 objects
     // Spielobjekt agePlus = new Spielobjekt();
     agePlus.bildname = "graphics/button_plus.png";
@@ -147,7 +157,7 @@ public class Main {
     nameText.textgrosse = 30f;
 
     // Spielobjekt ageText = new Spielobjekt();
-    ageText.text = "Wie alt sind Sie? 0 - 5 Jahre";
+    ageText.text = "Wie alt sind Sie? 25 Jahre";
     ageText.textgrosse = 30f;
 
     // Spielobjekt genderText = new Spielobjekt();
@@ -262,34 +272,29 @@ public class Main {
 
     // Positioning for Screen 2
     // Image on the left side
-    image.positionX = screen_center_x - image_width; // Padding from left edge
-    image.positionY = start_y + 100; // Adjust for centering
+    image.positionX = screen_center_x - image_width - 40; // Center the image on the left side
+    image.positionY = start_y;
 
     // Arrows at top-left and top-right of the image
-    arrowLeft.positionX = image.positionX - arrowLeft.breite - 10; // 40 - 50 - 10 = -20 (adjust if needed)
-    arrowLeft.positionY = image.positionY;
+    arrowLeft.positionX = image.positionX; // 40 - 50 - 10 = -20 (adjust if needed)
+    arrowLeft.positionY = image.positionY - 20 - arrowLeft.höhe / 2;
+    ;
 
-    arrowRight.positionX = image.positionX + image.breite + 10; // 40 + 750 + 10 = 800
-    arrowRight.positionY = image.positionY;
+    arrowRight.positionX = image.positionX + image_width - arrowRight.breite; // 40 + 750 + 10 = 800
+    arrowRight.positionY = image.positionY - 20 - arrowRight.höhe / 2; // Center vertically with the image
 
     // Text to the right of the image
-    textDescription.positionX = arrowRight.positionX + 200; // 800 + 10 = 810
-    textDescription.positionY = start_y + 50; // Align with image top
-
-    // Reduce width to fit within screen
-    textDescription.breite = 250; // max safe width: 1080 - 810 = 270
+    textDescription.positionX = screen_center_x + 40; // 800 + 10 = 810
+    textDescription.positionY = start_y + vertical_spacing; // Align with image top
 
     // Next button
-    buttonNext.positionX = screen_center_x; // 540 - 100 = 440
-    buttonNext.positionY = start_y + 4 * vertical_spacing;
+    buttonNext.positionX = textDescription.positionX + 40; // 540 - 100 = 440
+    buttonNext.positionY = start_y + 3 * vertical_spacing;
 
     // Screen 3
     // Spielobjekt textFrage = new Spielobjekt();
     textFrage.text = "Identifiziert diese Maske die gewünschten \nBereiche des MRT-Bildes genau?";
     textFrage.textgrosse = 20f;
-    textFrage.textfarbe = Color.BLACK;
-    textFrage.positionX = 1000;
-    textFrage.positionY = 300;
 
     // Spielobjekt imageSegmented = new Spielobjekt();
     imageSegmented.bildname = "Test.png";
@@ -312,20 +317,21 @@ public class Main {
     buttonJa.breite = button_width;
     buttonJa.höhe = button_height;
 
-    // Positioning for Screen 3
-    // Timer
-    timerText.positionX = 800 - timerText.breite - 20; // Right-aligned with 20px margin
-    timerText.positionY = start_y;
-
-    // Image on the left side
-    imageSegmented.positionX = 40; // Padding from left
-    imageSegmented.positionY = 300; // Adjust for centering
-
-    // Text to the right of the image
-    textFrage.positionX = imageSegmented.positionX + imageSegmented.breite + 20; // 40 + 750 + 20 = 810
-    textFrage.positionY = imageSegmented.positionY;
     textFrage.breite = 250;
     textFrage.höhe = 100;
+
+    // Positioning for Screen 3
+    // Timer
+    // Position timerText at top left
+    timerText.positionX = end_x - timerText.breite;
+    timerText.positionY = start_y;
+
+    imageSegmented.positionX = screen_center_x - image_width - 40; // Center the image on the left side
+    imageSegmented.positionY = start_y;
+
+    // Text to the right of the image
+    textFrage.positionX = screen_center_x + 40;
+    textFrage.positionY = start_y + 2 * vertical_spacing;
 
     // Buttons below the text
     buttonNein.positionX = textFrage.positionX; // Align left with text
@@ -335,34 +341,38 @@ public class Main {
     buttonJa.positionY = buttonNein.positionY;
 
     // Screen 4
-    dankeText.text = "Danke für deine Teilnahme!\nDrücke den linken Pfeil für ein neues Spiel.";
+    dankeText.text = "Danke für Ihre Teilnahme!\nDrücke den linken Pfeil für ein neues Spiel.";
     dankeText.positionX = start_x;
-    dankeText.positionY = 500;
+    dankeText.positionY = start_y + 2 * vertical_spacing;
 
     // Setup the game
     ImageManager imageManager = new ImageManager();
-    PlayerInfo currentPlayer = newPlayer();  // Create a new player object
-    SessionRecord sessionRecord = new SessionRecord(sessionIdentifier);
-    HashMap<Long, GameRecord> gameRecords = new HashMap<>(); // Store game records that then will be saved to a csv
-    Long gameCount = sessionRecord.getSessionIdentifier(); // Counter for games played
-    image.bildname = "images/heart.png"; // Placeholder image
+    imageManager.readImages(); // Load images from CSV file
+
+    PlayerRecord currentPlayer = newPlayer(); // Create a new player object
+    // SessionRecord sessionRecord = new SessionRecord(sessionIdentifier);
+    // HashMap<Long, RoundRecord> RoundRecords = new HashMap<>(); // Store game
+    // records that then will be saved to a csv
+    // Long gameCount = sessionRecord.getSessionIdentifier(); // Counter for games
+    // played
+    // image.bildname = "images/heart.png"; // Placeholder image
     nameText.text = "Ihr Name ist: " + currentPlayer.getName();
 
     int currentMaskId = 0; // Placeholder for current mask id
-    imageManager.readImages(); // Load images from CSV file
-
     boolean timer = false;
     int current_repetition = 0; // Placeholder for current game number
+    boolean already_pressed = false; // To track if the mouse was already pressed to avoid multiple clicks
 
     spielfeld.zeichnen(); // call the Zeichen function
-    boolean already_pressed = false; // To track if the mouse was already pressed to avoid multiple clicks
 
     // Hauptschleife
     while (true) {
 
       // Conditions that make the game restart
-      if (spielfeld.linksGedrückt || (elapsed_time >= GameRecord.getMaxTime() && timer)) {
-        gameRecords = new HashMap<>();
+      // It restarts when the left mouse button is pressed or when the elapsed time
+      // exceeds the maximum time and the timer is running
+      if (spielfeld.linksGedrückt || (elapsed_time >= RoundRecord.getMaxTime() && timer)) {
+        // RoundRecords = new HashMap<>();
         timer = false; // Stop the timer if time is up
         currentPlayer = newPlayer();
         nameText.text = "Ihr Name ist: " + currentPlayer.getName();
@@ -429,10 +439,16 @@ public class Main {
                 + ", Age: " + currentPlayer.generateAgeText() + ", Medical Training: "
                 + currentPlayer.getMedicalTraining());
 
+            currentPlayer.saveToCSV(); // We save all the info on all the players that start(we collect all the data)
+                                       // later we
+                                       // can filter based on who actually finished the game
+
             setScreen(2);
             currentMaskId = imageManager.getRandomImage(); // Get a random mask id
-            String path = imageManager.getImagePath(currentMaskId); // Get the path for the image
-            imageSegmented.bildname = path; // Set the image path
+            String maskPath = imageManager.getMaskPath(currentMaskId); // Get the path for the image
+            String ImagePath = imageManager.getImagePath(currentMaskId); // Get the path for the image
+            imageSegmented.bildname = maskPath; // Set the image path
+            image.bildname = ImagePath; // Set the image path for the second screen
 
           }
 
@@ -443,27 +459,31 @@ public class Main {
           setScreen(3);
 
           // Start timer
-          startTimer();
+          elapsed_time = 0.0f; // Reset elapsed time
           timer = true;
         }
 
         // Logic for screen 3
+        // Handle the guess in each round
         if (isSpielobjektBeiMaus(buttonJa) || isSpielobjektBeiMaus(buttonNein)) {
 
           setScreen(2);
           timer = false;
 
           // Save the game record
-          gameRecords.put(gameCount, new GameRecord(
+          RoundRecord round = new RoundRecord(
               currentMaskId,
-              isSpielobjektBeiMaus(buttonJa) ? true : false,
+              isSpielobjektBeiMaus(buttonJa),
               imageManager.isMaskCorrect(currentMaskId),
               elapsed_time,
-              currentPlayer.getName()));
+              currentPlayer.getID(),
+              currentPlayer.getName());
 
-          gameCount++; // Increment the game count
-          current_repetition++; // End of session logic, we want to save data only on peole who complete or on
-                                // all
+          round.uniqueID(); // Generate a unique ID for the round
+          round.saveToCSV(); // Save the record to a CSV file for each round completed
+
+          // gameCount++; // Increment the game count
+          current_repetition++; // End of session logic
 
           if (current_repetition >= repetitions_per_session) {
 
@@ -471,10 +491,10 @@ public class Main {
             current_repetition = 0; // Reset game count for the next session
 
             // Save data to files
-            currentPlayer.saveToCSV();
-            sessionRecord.addGames(gameRecords);
-            sessionRecord.updateScores();
-            sessionRecord.saveToCSV();
+
+            // sessionRecord.addGames(RoundRecords);
+            // sessionRecord.updateScores();
+            // sessionRecord.saveToCSV();
           }
 
         }
@@ -490,7 +510,7 @@ public class Main {
         elapsed_time += update_frequency / 1000f; // Update the loop time (update frequency in seconds)
 
         // Update timer display
-        timerText.text = String.format("Timer: %.1f", GameRecord.getMaxTime() - elapsed_time);
+        timerText.text = String.format("Timer: %.1f", RoundRecord.getMaxTime() - elapsed_time);
       }
 
       // Das Spielfeld neu zeichnen
@@ -501,11 +521,7 @@ public class Main {
     }
   }
 
-  private static void startTimer() {
-    elapsed_time = 0.0f; // Reset elapsed time
-  }
-
-  private static PlayerInfo newPlayer() {
+  private static PlayerRecord newPlayer() {
     // Create a new game session
     String playerName = nameGenerator.getUniqueName();
 
@@ -517,7 +533,7 @@ public class Main {
 
     // Set screen to 1
     setScreen(1);
-    PlayerInfo player = new PlayerInfo(playerName);
+    PlayerRecord player = new PlayerRecord(playerName);
 
     return player;
   }

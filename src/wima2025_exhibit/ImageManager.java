@@ -9,13 +9,24 @@ import java.nio.file.*;
  * 
  * id (int) - unique identifier for the image
  * path (String) - relative path to the image file
+ * mask_path (String) - relative path to the mask file
  * organ (String) - which organ is segmented in the image
  * mask_type (String) - type of mask (e.g., correct, wrong organ, too small, etc.)
  * visual_type (String) - visualization type (e.g., outline, filled, etc.)
  * correct (boolean) - whether the mask is correct or not
  * 
  * Example CSV line:
- * 123,images/lung1.png,lung,correct,outline,true
+ * 123,images/lung.png,images/lung_segmented.png,lung,correct,outline,true
+ * 
+ * The ArrayList<String> for each image id contains:
+ *   [0] path (image file path)
+ *   [1] mask_path (mask file path)
+ *   [2] organ
+ *   [3] mask_type
+ *   [4] visual_type
+ *   [5] correct (as string "true"/"false")
+ * 
+ * Images are stored in a HashMap with the id as the key and an ArrayList of the properties as the value.
  */
 
 public class ImageManager {
@@ -24,52 +35,62 @@ public class ImageManager {
   private HashMap<Integer, ArrayList<String>> imagesById = new HashMap<>();
   private final Random random = new Random();
 
+  private static int LINE_LENGTH = 7; // Number of columns in the CSV file
+
   /**
    * Reads image data from the CSV file and populates the imagesById map.
    * Each line is parsed and stored with the image id as the key.
    */
   public void readImages() {
-    System.out.println("Working directory: " + System.getProperty("user.dir"));
-      try {
-          List<String> lines = Files.readAllLines(Paths.get(csvPath));
-
-          for (String line : lines) {
-              System.out.println(line); // Print each read line
-              if (line.trim().isEmpty()) continue;
-
-              String[] parts = line.split(",");
-              if (parts.length != 6) continue;  // Skip malformed lines
-
-              int id = Integer.parseInt(parts[0].trim());
-
-              ArrayList<String> imageData = new ArrayList<>();
-              // Store remaining attributes (excluding id)
-              for (int i = 1; i < parts.length; i++) {
-                  imageData.add(parts[i].trim());
-              }
-
-              imagesById.put(id, imageData);
-          }
-      } catch (IOException e) {
-          System.err.println("Error reading images from CSV: " + e.getMessage());
-      }
+    try {
+      Files.lines(Paths.get(csvPath))
+          .filter(line -> !line.trim().isEmpty()) // Remove empty lines (after trimming spaces)
+          .map(line -> line.split(",")) // Split each line into columns using comma as the separator
+          .filter(parts -> parts.length == LINE_LENGTH) // Keep only lines with exactly 6 columns (skip malformed rows)
+          .forEach(parts -> {  // Process each valid row
+            int id = Integer.parseInt(parts[0].trim()); // Parse the first column as the image ID
+            List<String> imageData = Arrays.stream(parts, 1, parts.length)  // Extract remaining columns (columns 1 to 5)
+                .map(String::trim)// trim whitespace
+                .toList(); // collect as a List
+            imagesById.put(id, new ArrayList<>(imageData)); // Store the image data in the map using ID as the key
+          });
+    } catch (IOException e) {
+      System.err.println("Error reading images from CSV: " + e.getMessage());
+    }
   }
 
   /**
    * Returns the id of a random image from the loaded images.
+   * 
    * @return random image id, or 0 if no images are loaded
    */
   public int getRandomImage() {
-      if (imagesById.isEmpty()) return 0;
+    if (imagesById.isEmpty())
+      return 0;
 
-      List<Integer> keys = new ArrayList<>(imagesById.keySet());
-      int randomKey = keys.get(random.nextInt(keys.size()));
+    List<Integer> keys = new ArrayList<>(imagesById.keySet());
+    int randomKey = keys.get(random.nextInt(keys.size()));
 
-      return randomKey; // Return the id of the random image
+    return randomKey; // Return the id of the random image
+  }
+
+  /**
+   * Returns the mask path of the image with the given id.
+   *
+   * @param id image id
+   * @return mask path as a String, or null if not found
+   */
+  public String getMaskPath(int id) {
+    ArrayList<String> imageData = imagesById.get(id);
+    if (imageData == null || imageData.size() < 2) {
+      return null;
+    }
+    return imageData.get(1); // mask path is the second element after id
   }
 
   /**
    * Returns the file path of the image with the given id.
+   * 
    * @param id image id
    * @return image path as a String, or null if not found
    */
@@ -81,8 +102,11 @@ public class ImageManager {
     return imageData.get(0); // path is the first element after id
   }
 
+
+
   /**
    * Checks if the mask for the given image id is marked as correct.
+   * 
    * @param id image id
    * @return true if mask is correct, false otherwise
    */
@@ -95,19 +119,21 @@ public class ImageManager {
   }
 
   /**
-   * Determines if the user's guess (buttonPressed) matches the actual correctness of the mask.
+   * Determines if the user's guess (buttonPressed) matches the actual correctness
+   * of the mask.
+   * 
    * @param buttonPressed user's guess (true if they think mask is correct)
-   * @param maskId id of the mask/image
+   * @param maskId        id of the mask/image
    * @return true if guess is correct, false otherwise
    */
   public boolean isGuessCorrect(boolean buttonPressed, int maskId) {
-      ArrayList<String> imageData = imagesById.get(maskId);
-      boolean correctMask = Boolean.parseBoolean(imageData.get(4)); //'correct' is the last element
-    
-      if (buttonPressed && correctMask || !buttonPressed && !correctMask) {
-          return true; // If buttonPressed and correctMask match ie the person guessed correctly
-      } else {
-          return false; // Either button pressed incorrectly or not pressed when it should be
-      }
+    ArrayList<String> imageData = imagesById.get(maskId);
+    boolean correctMask = Boolean.parseBoolean(imageData.get(4)); // 'correct' is the last element
+
+    if (buttonPressed && correctMask || !buttonPressed && !correctMask) {
+      return true; // If buttonPressed and correctMask match ie the person guessed correctly
+    } else {
+      return false; // Either button pressed incorrectly or not pressed when it should be
+    }
   }
 }

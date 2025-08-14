@@ -1,31 +1,49 @@
+/**
+ * Represents a record for a player in the exhibit.
+ * Stores information about the player's name, gender, medical training status, and age.
+ *
+ * The CSV file will have the following columns in this exact order:
+ * 
+ * uniqueID (long)          - unique identifier for the record (generated at save time)
+ * name (String)            - name of the player
+ * gender (String)          - gender of the player ("M", "F", "D", or "Unspecified")
+ * medicalTraining (boolean)- whether the player has medical training
+ * age (int)                - age of the player
+ * 
+ * Example CSV line:
+ * ,1717691234567, John Doe,M,true,25
+ *
+ * Each row in the CSV represents a single player record.
+ */
+
 package wima2025_exhibit;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-public class PlayerInfo {
-  
+public class PlayerRecord {
+
   // Static field
   public static String playerFile = "players.csv";
 
   // Instance fields
   private String name;
-  private String gender; 
+  private String gender;
   private boolean medicalTraining;
   private int age;
 
   // Constructor
-  public PlayerInfo(String name) {
+  public PlayerRecord(String name) {
     this.name = name;
     this.gender = "";
     this.medicalTraining = false;
-    this.age = 0;
+    this.age = 25;
   }
 
   // Method: Convert to CSV
   public String toCSV() {
-    return String.format("%s,%s,%b,%d", name, gender, medicalTraining, age);
+    return String.format("%d,%s,%s,%b,%d", getID(), name, gender, medicalTraining, age);
   }
 
   // Method: Reset properties
@@ -58,6 +76,10 @@ public class PlayerInfo {
 
   public String getName() {
     return name;
+  }
+
+  public Long getID() {
+    return System.currentTimeMillis() + (long) (Math.random() * 1000);
   }
 
   // Method: Get age description
