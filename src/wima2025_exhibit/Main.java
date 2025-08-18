@@ -120,6 +120,8 @@ public class Main {
   // Screen tracker
   public static int current_screen = 0;
 
+  public static final ImageManager imageManager = new ImageManager();
+
   public static void main(String[] args) {
 
     // Get screen size for adaptive layout
@@ -331,7 +333,7 @@ public class Main {
 
     // Text to the right of the image
     textFrage.positionX = screen_center_x + 40;
-    textFrage.positionY = start_y + 2 * vertical_spacing;
+    textFrage.positionY = start_y + vertical_spacing;
 
     // Buttons below the text
     buttonNein.positionX = textFrage.positionX; // Align left with text
@@ -345,8 +347,8 @@ public class Main {
     dankeText.positionX = start_x;
     dankeText.positionY = start_y + 2 * vertical_spacing;
 
-    // Setup the game
-    ImageManager imageManager = new ImageManager();
+    // // Setup the game
+    // ImageManager imageManager = new ImageManager();
     imageManager.readImages(); // Load images from CSV file
 
     PlayerRecord currentPlayer = newPlayer(); // Create a new player object
@@ -446,8 +448,10 @@ public class Main {
             setScreen(2);
             currentMaskId = findNewImage(); // Get a new random image id
             // currentMaskId = imageManager.getRandomImage(); // Get a random mask id
-            // String maskPath = imageManager.getMaskPath(currentMaskId); // Get the path for the image
-            // String ImagePath = imageManager.getImagePath(currentMaskId); // Get the path for the image
+            // String maskPath = imageManager.getMaskPath(currentMaskId); // Get the path
+            // for the image
+            // String ImagePath = imageManager.getImagePath(currentMaskId); // Get the path
+            // for the image
             // imageSegmented.bildname = maskPath; // Set the image path
             // image.bildname = ImagePath; // Set the image path for the second screen
 
@@ -480,9 +484,8 @@ public class Main {
               currentPlayer.getID(),
               currentPlayer.getName());
 
-          round.uniqueID(); // Generate a unique ID for the round
           round.saveToCSV(); // Save the record to a CSV file for each round completed
-          
+
           currentMaskId = findNewImage();
 
           // gameCount++; // Increment the game count
@@ -525,13 +528,16 @@ public class Main {
   }
 
   private static int findNewImage() {
+
     // Get a new random image id
-    ImageManager imageManager = new ImageManager();
     int newMaskId = imageManager.getRandomImage();
+    System.out.println("New mask ID: " + newMaskId);
 
     // Get the paths for the new image and mask
     String maskPath = imageManager.getMaskPath(newMaskId);
     String imagePath = imageManager.getImagePath(newMaskId);
+    System.out.println("New mask path: " + maskPath);
+    System.out.println("New image path: " + imagePath);
 
     // Update the images
     imageSegmented.bildname = maskPath;
@@ -539,6 +545,7 @@ public class Main {
 
     return newMaskId;
   }
+
   private static PlayerRecord newPlayer() {
     // Create a new game session
     String playerName = nameGenerator.getUniqueName();

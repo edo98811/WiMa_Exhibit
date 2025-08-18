@@ -11,7 +11,8 @@ import java.nio.file.*;
  * path (String) - relative path to the image file
  * mask_path (String) - relative path to the mask file
  * organ (String) - which organ is segmented in the image
- * mask_type (String) - type of mask (e.g., correct, wrong organ, too small, etc.)
+ * mask_type (String) - type of mask (e.g., correct, wrong organ, too small,
+ * etc.)
  * visual_type (String) - visualization type (e.g., outline, filled, etc.)
  * correct (boolean) - whether the mask is correct or not
  * 
@@ -19,14 +20,15 @@ import java.nio.file.*;
  * 123,images/lung.png,images/lung_segmented.png,lung,correct,outline,true
  * 
  * The ArrayList<String> for each image id contains:
- *   [0] path (image file path)
- *   [1] mask_path (mask file path)
- *   [2] organ
- *   [3] mask_type
- *   [4] visual_type
- *   [5] correct (as string "true"/"false")
+ * [0] path (image file path)
+ * [1] mask_path (mask file path)
+ * [2] organ
+ * [3] mask_type
+ * [4] visual_type
+ * [5] correct (as string "true"/"false")
  * 
- * Images are stored in a HashMap with the id as the key and an ArrayList of the properties as the value.
+ * Images are stored in a HashMap with the id as the key and an ArrayList of the
+ * properties as the value.
  */
 
 public class ImageManager {
@@ -37,17 +39,17 @@ public class ImageManager {
 
   private static int LINE_LENGTH = 7; // Number of columns in the CSV file
 
-  //Reads image data from the CSV file and populates the imagesById map.
-  //Each line is parsed and stored with the image id as the key.
+  // Reads image data from the CSV file and populates the imagesById map.
+  // Each line is parsed and stored with the image id as the key.
   public void readImages() {
     try {
       Files.lines(Paths.get(csvPath))
           .filter(line -> !line.trim().isEmpty()) // Remove empty lines (after trimming spaces)
           .map(line -> line.split(",")) // Split each line into columns using comma as the separator
           .filter(parts -> parts.length == LINE_LENGTH) // Keep only lines with exactly 6 columns (skip malformed rows)
-          .forEach(parts -> {  // Process each valid row
+          .forEach(parts -> { // Process each valid row
             int id = Integer.parseInt(parts[0].trim()); // Parse the first column as the image ID
-            List<String> imageData = Arrays.stream(parts, 1, parts.length)  // Extract remaining columns (columns 1 to 5)
+            List<String> imageData = Arrays.stream(parts, 1, parts.length) // Extract remaining columns (columns 1 to 5)
                 .map(String::trim)// trim whitespace
                 .toList(); // collect as a List
             imagesById.put(id, new ArrayList<>(imageData)); // Store the image data in the map using ID as the key
@@ -55,42 +57,36 @@ public class ImageManager {
     } catch (IOException e) {
       System.err.println("Error reading images from CSV: " + e.getMessage());
     }
+    ImagesFoundHead();
   }
 
-  
+  public void ImagesFoundHead() {
+    for (Map.Entry<Integer, ArrayList<String>> entry : imagesById.entrySet()) {
+      int key = entry.getKey();
+      ArrayList<String> value = entry.getValue();
+      System.out.println(String.format("%d: %s", key, value));
+    }
+  }
+
   // Returns the id of a random image from the loaded images.
   public int getRandomImage() {
-    if (imagesById.isEmpty())
-      return 0;
-
     List<Integer> keys = new ArrayList<>(imagesById.keySet());
     int randomKey = keys.get(random.nextInt(keys.size()));
 
     return randomKey; // Return the id of the random image
   }
 
-  
   // Returns the mask path of the image with the given id.
   public String getMaskPath(int id) {
     ArrayList<String> imageData = imagesById.get(id);
-    if (imageData == null || imageData.size() < 2) {
-      return null;
-    }
     return imageData.get(1); // mask path is the second element after id
   }
 
-  
   // Returns the file path of the image with the given id.
   public String getImagePath(int id) {
     ArrayList<String> imageData = imagesById.get(id);
-    if (imageData == null || imageData.isEmpty()) {
-      return null;
-    }
     return imageData.get(0); // path is the first element after id
   }
-
-
-
 
   // Checks if the mask for the given image id is marked as correct.
   public boolean isMaskCorrect(int id) {
@@ -100,7 +96,6 @@ public class ImageManager {
     }
     return Boolean.parseBoolean(imageData.get(4)); // 'correct' is the last element
   }
-
 
   // Determines if the user's guess (buttonPressed) matches the actual correctness
   // of the mask.

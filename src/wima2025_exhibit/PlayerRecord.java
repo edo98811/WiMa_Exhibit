@@ -78,8 +78,9 @@ public class PlayerRecord {
     return name;
   }
 
-  public Long getID() {
-    return System.currentTimeMillis() + (long) (Math.random() * 1000);
+  public int getID() {
+    // return System.currentTimeMillis() + (long) (Math.random() * 1000);
+    return this.hashCode();
   }
 
   // Method: Get age description

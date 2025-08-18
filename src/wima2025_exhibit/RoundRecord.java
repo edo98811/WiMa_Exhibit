@@ -29,12 +29,11 @@ public class RoundRecord {
   private boolean correctMask;
   private float time;
   // private float score;
-  private Long playerId;
+  private int playerId;
   private String playerName;
-  private long uniqueID;
 
   // Constructor
-  public RoundRecord(int mask, boolean buttonPressed, boolean correctMask, float time, Long playerId, String playerName) {
+  public RoundRecord(int mask, boolean buttonPressed, boolean correctMask, float time, int playerId, String playerName) {
     this.mask = mask;
     this.buttonPressed = buttonPressed;
     this.correctMask = correctMask;
@@ -54,8 +53,9 @@ public class RoundRecord {
   }
 
   // Method to generate a unique ID for the round
-  public void uniqueID() {
-    this.uniqueID = System.currentTimeMillis() + (long) (Math.random() * 1000);
+  public int getID() {
+    // this.uniqueID = System.currentTimeMillis() + (long) (Math.random() * 1000);
+    return this.hashCode();
   }
 
   // Static getter for maxTime
@@ -103,7 +103,7 @@ public class RoundRecord {
 
   // Convert to CSV line
   public String toCSV() {
-    return String.format("%d,%s,%b,%b,%.2f,%s, %s",uniqueID ,mask, buttonPressed, correctMask, time, playerId, playerName);
+    return String.format("%d,%s,%b,%b,%.2f,%s, %s", getID() ,mask, buttonPressed, correctMask, time, playerId, playerName);
   }
 
   // Optional: Getters if needed externally
@@ -111,7 +111,7 @@ public class RoundRecord {
     return time;
   }
 
-  public Long getPlayerId() {
+  public int getPlayerId() {
     return playerId;
   }
 
