@@ -33,12 +33,15 @@ import java.nio.file.*;
 
 public class ImageManager {
   // Fields
-  private static String csvPath = "images.csv"; // File name for saving image data
+  private static String csvPath = "images_reorganized.csv"; // File name for saving image data
   private HashMap<Integer, ArrayList<String>> imagesById = new HashMap<>();
   private final Random random = new Random();
 
   private static int LINE_LENGTH = 7; // Number of columns in the CSV file
-
+  private static int MASK_PATH = 1;
+  private static int IMAGE_PATH = 0;
+  private static int CORRECT_MASK = 5;
+  
   // Reads image data from the CSV file and populates the imagesById map.
   // Each line is parsed and stored with the image id as the key.
   public void readImages() {
@@ -46,7 +49,7 @@ public class ImageManager {
       Files.lines(Paths.get(csvPath))
           .filter(line -> !line.trim().isEmpty()) // Remove empty lines (after trimming spaces)
           .map(line -> line.split(",")) // Split each line into columns using comma as the separator
-          .filter(parts -> parts.length == LINE_LENGTH) // Keep only lines with exactly 6 columns (skip malformed rows)
+          .filter(parts -> parts.length == LINE_LENGTH) // Keep only lines with exactly 7 columns (skip malformed rows)
           .forEach(parts -> { // Process each valid row
             int id = Integer.parseInt(parts[0].trim()); // Parse the first column as the image ID
             List<String> imageData = Arrays.stream(parts, 1, parts.length) // Extract remaining columns (columns 1 to 5)
@@ -56,6 +59,11 @@ public class ImageManager {
           });
     } catch (IOException e) {
       System.err.println("Error reading images from CSV: " + e.getMessage());
+    }
+    if (imagesById.isEmpty()) {
+      System.err.println("No images found in the CSV file or file is empty.");
+    } else {
+      System.out.println("Images loaded successfully. Total images: " + imagesById.size());
     }
     ImagesFoundHead();
   }
@@ -79,13 +87,13 @@ public class ImageManager {
   // Returns the mask path of the image with the given id.
   public String getMaskPath(int id) {
     ArrayList<String> imageData = imagesById.get(id);
-    return imageData.get(1); // mask path is the second element after id
+    return imageData.get(MASK_PATH); // mask path is the second element after id
   }
 
   // Returns the file path of the image with the given id.
   public String getImagePath(int id) {
     ArrayList<String> imageData = imagesById.get(id);
-    return imageData.get(0); // path is the first element after id
+    return imageData.get(IMAGE_PATH); // path is the first element after id
   }
 
   // Checks if the mask for the given image id is marked as correct.
@@ -94,7 +102,7 @@ public class ImageManager {
     if (imageData == null || imageData.size() < 5) {
       return false;
     }
-    return Boolean.parseBoolean(imageData.get(4)); // 'correct' is the last element
+    return Boolean.parseBoolean(imageData.get(CORRECT_MASK)); // 'correct' is the last element
   }
 
   // Determines if the user's guess (buttonPressed) matches the actual correctness
