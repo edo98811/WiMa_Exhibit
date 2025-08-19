@@ -4,12 +4,12 @@
  *
  * The CSV file will have the following columns in this exact order:
  * 
- * uniqueID (long)      - unique identifier for the round (generated at save time)
- * mask (int)           - mask identifier used in the round
+ * uniqueID (int)      - unique identifier for the round 
+ * imageID (int)           - mask identifier used in the round
  * buttonPressed (boolean) - whether the player pressed the button
  * correctMask (boolean)   - whether the mask was correct
- * time (float)         - time taken by the player in seconds (clamped between 0 and maxTime)
- * playerId (int)       - unique identifier for the player
+ * time (float)         - time taken by the player in seconds 
+ * playerID (int)       - unique identifier for the player
  * playerName (String)  - name of the player
  * 
  * Example CSV line:
@@ -22,7 +22,7 @@ package wima2025_exhibit;
 public class RoundRecord {
   // Fields
   private static float maxTime = 30f;
-  private static final String gamesFile = "round_records.csv"; // File name for saving round records
+  private static final String gamesFile = "round_records_test.csv"; // File name for saving round records
 
   private int mask;
   private boolean buttonPressed;
