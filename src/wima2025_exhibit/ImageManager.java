@@ -59,9 +59,11 @@ public class ImageManager {
           });
     } catch (IOException e) {
       System.err.println("Error reading images from CSV: " + e.getMessage());
+      System.exit(1); //
     }
     if (imagesById.isEmpty()) {
       System.err.println("No images found in the CSV file or file is empty.");
+      System.exit(1); // Exit if no images are found
     } else {
       System.out.println("Images loaded successfully. Total images: " + imagesById.size());
     }
