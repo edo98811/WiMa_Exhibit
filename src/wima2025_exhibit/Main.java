@@ -4,8 +4,20 @@ import java.awt.Color;
 import java.util.*;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+/*
+* Important notes about the program: 
+* the info on how the csv should be structured are in the class related to each object that then is saved (Round, Player)
+* The info on how the csv should be structured for the images is in the ImageManager class
+* The relative paths are relative to the source foler of the project:  src/wima2025_exhibit/images
+ */
 
 class UniqueNameGenerator {
+  /*
+   * Generates unique names by combining adjectives and names.
+   * The combinations are shuffled to ensure randomness.
+   * A new combination can be retrieved using getUniqueName().
+   * When all combinations are used, an exception is thrown.
+   */
   private final List<String> allCombinations;
   private int currentIndex = 0;
 
@@ -34,6 +46,14 @@ class UniqueNameGenerator {
   }
 }
 
+/*
+ * Main class to run the game.
+ * It initializes the game, sets up the screens, and handles user input.
+ * The first section sets up the game objects and their positions. The positions
+ * are relative to the screen dimension
+ * The second section contains the main game loop, which handles user input,
+ */
+
 public class Main {
   /**
    * Einstiegspunkt des Programms.
@@ -42,7 +62,7 @@ public class Main {
    */
 
   // Constants
-  public static final int repetitions_per_session = 2; // Number of games per session
+  public static final int repetitions_per_session = 20; // Number of games per session
   public static final int update_frequency = 40; // How often to update the game state in milliseconds
   public static final int sessionIdentifier = 1;
 
