@@ -4,10 +4,10 @@
  *
  * The CSV file will have the following columns in this exact order:
  * 
- * uniqueID (int)      - unique identifier for the round 
+ * roundID (int)      - identifier for the round 
  * imageID (int)           - mask identifier used in the round
- * buttonPressed (boolean) - whether the player pressed the button
- * correctMask (boolean)   - whether the mask was correct
+ * buttonPressed (boolean) - which button the player pressed (Ja oder nein)
+ * correctMask (boolean)   - whether the mask was the right one or the wrong one
  * time (float)         - time taken by the player in seconds 
  * playerID (int)       - unique identifier for the player
  * playerName (String)  - name of the player
