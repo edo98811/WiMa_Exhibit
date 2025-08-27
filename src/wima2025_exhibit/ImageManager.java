@@ -7,7 +7,7 @@ import java.nio.file.*;
 /**
  * The CSV file must have the following columns in this exact order:
  * 
- * id (int) - unique identifier for the image
+ * id (int) - unique identifier for the mask
  * path (String) - relative path to the image file
  * mask_path (String) - relative path to the mask file
  * organ (String) - which organ is segmented in the image
@@ -20,12 +20,13 @@ import java.nio.file.*;
  * 123,images/lung.png,images/lung_segmented.png,lung,correct,outline,true
  * 
  * The ArrayList<String> for each image id contains:
- * [0] path (image file path)
- * [1] mask_path (mask file path)
- * [2] organ
- * [3] mask_type
- * [4] visual_type
- * [5] correct (as string "true"/"false")
+ * [0] patientID (image file path)
+ * [1] path (image file path)
+ * [2] mask_path (mask file path)
+ * [3] organ
+ * [4] mask_type
+ * [5] visual_type
+ * [6] correct (as string "true"/"false")
  * 
  * Images are stored in a HashMap with the id as the key and an ArrayList of the
  * properties as the value.
@@ -37,10 +38,10 @@ public class ImageManager {
   private HashMap<Integer, ArrayList<String>> imagesById = new HashMap<>();
   private final Random random = new Random();
 
-  private static int LINE_LENGTH = 7; // Number of columns in the CSV file
-  private static int MASK_PATH = 1;
-  private static int IMAGE_PATH = 0;
-  private static int CORRECT_MASK = 5;
+  private static int LINE_LENGTH = 8; // Number of columns in the CSV file
+  private static int MASK_PATH = 2;
+  private static int IMAGE_PATH = 1;
+  private static int CORRECT_MASK = 6;
   
   // Reads image data from the CSV file and populates the imagesById map.
   // Each line is parsed and stored with the image id as the key.
@@ -52,7 +53,7 @@ public class ImageManager {
           .filter(parts -> parts.length == LINE_LENGTH) // Keep only lines with exactly 7 columns (skip malformed rows)
           .forEach(parts -> { // Process each valid row
             int id = Integer.parseInt(parts[0].trim()); // Parse the first column as the image ID
-            List<String> imageData = Arrays.stream(parts, 1, parts.length) // Extract remaining columns (columns 1 to 5)
+            List<String> imageData = Arrays.stream(parts, 1, parts.length) // Extract remaining columns (columns 1 to end)
                 .map(String::trim)// trim whitespace
                 .toList(); // collect as a List
             imagesById.put(id, new ArrayList<>(imageData)); // Store the image data in the map using ID as the key
@@ -62,7 +63,7 @@ public class ImageManager {
       System.exit(1); //
     }
     if (imagesById.isEmpty()) {
-      System.err.println("No images found in the CSV file or file is empty.");
+      System.err.println("No images found in the CSV file or file is empty or wrongly structured.");
       System.exit(1); // Exit if no images are found
     } else {
       System.out.println("Images loaded successfully. Total images: " + imagesById.size());

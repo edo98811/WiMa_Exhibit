@@ -4,9 +4,9 @@
  *
  * The CSV file will have the following columns in this exact order:
  * 
- * uniqueID (long)          - unique identifier for the record (generated at save time)
+ * uniqueID (long)          - unique identifier for the player
  * name (String)            - name of the player
- * gender (String)          - gender of the player ("M", "F", "D", or "Unspecified")
+ * gender (String)          - gender of the player ("M", "F", "D")
  * medicalTraining (boolean)- whether the player has medical training
  * age (int)                - age of the player
  * 
@@ -41,19 +41,19 @@ public class PlayerRecord {
     this.age = 25;
   }
 
-  // Method: Convert to CSV
+  // Convert to CSV
   public String toCSV() {
     return String.format("%d,%s,%s,%b,%d", getID(), name, gender, medicalTraining, age);
   }
 
-  // Method: Reset properties
+  // Reset properties
   public void resetProperties() {
     this.gender = "Unspecified";
     this.medicalTraining = false;
     this.age = 0;
   }
 
-  // Method: Set gender
+  // Set gender
   public void setGender(String gender) {
     if ("M".equals(gender) || "F".equals(gender) || "D".equals(gender)) {
       this.gender = gender;
@@ -80,10 +80,10 @@ public class PlayerRecord {
 
   public int getID() {
     // return System.currentTimeMillis() + (long) (Math.random() * 1000);
-    return this.hashCode();
+    return (name + gender + medicalTraining + age).hashCode();
   }
 
-  // Method: Get age description
+  // Get age text
   public String generateAgeText() {
     // return "Wie alt Sind Sie " + age * 1 + " - " + (age + 1) * 1 +
     // " Jahre";

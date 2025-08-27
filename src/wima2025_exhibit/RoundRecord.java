@@ -20,15 +20,14 @@
 package wima2025_exhibit;
 
 public class RoundRecord {
+
   // Fields
   private static float maxTime = 30f;
   private static final String gamesFile = "round_records_test.csv"; // File name for saving round records
-
   private int mask;
   private boolean buttonPressed;
   private boolean correctMask;
   private float time;
-  // private float score;
   private int playerId;
   private String playerName;
 
@@ -49,7 +48,6 @@ public class RoundRecord {
 
     this.playerId = playerId;
     this.playerName = playerName;
-    // this.score = 0f;
   }
 
   // Method to generate a unique ID for the round
@@ -63,34 +61,7 @@ public class RoundRecord {
     return maxTime;
   }
 
-  // Static setter for maxTime
-  public static void setMaxTime(float maxTime) {
-    RoundRecord.maxTime = maxTime;
-  }
-
-  // public static float computeScore(RoundRecord game, float avg) {
-
-  //   float time = game.getTime();
-  //   boolean buttonPressed = game.isButtonPressed();
-  //   boolean correctMask = game.isCorrectMask();
-
-  //   if (correctMask != buttonPressed) {
-  //     return 0;
-  //   }
-
-  //   int maxScore = 10;
-  //   float threshold = avg / 2;
-
-  //   if (time <= threshold) {
-  //     return (float) maxScore;
-  //   } else {
-  //     float deltaX = maxTime - threshold;
-  //     float m = -maxScore / deltaX;
-  //     float y = m * (time - threshold) + maxScore;
-  //     return (float) Math.max(0, y);
-  //   }
-  // }
-
+  // Save the round record to CSV file
   public void saveToCSV() {
     try (java.io.FileWriter fw = new java.io.FileWriter(gamesFile, true);
         java.io.BufferedWriter bw = new java.io.BufferedWriter(fw);
@@ -105,33 +76,4 @@ public class RoundRecord {
   public String toCSV() {
     return String.format("%d,%s,%b,%b,%.2f,%s, %s", getID() ,mask, buttonPressed, correctMask, time, playerId, playerName);
   }
-
-  // Optional: Getters if needed externally
-  public float getTime() {
-    return time;
-  }
-
-  public int getPlayerId() {
-    return playerId;
-  }
-
-  public boolean isCorrectMask() {
-    return correctMask;
-  }
-
-  public boolean isButtonPressed() {
-    return buttonPressed;
-  }
-
-  public int getMask() {
-    return mask;
-  }
-
-  // public float getScore() {
-  //   return score;
-  // }
-
-  // public void setScore(float score) {
-  //   this.score = score;
-  // }
 }

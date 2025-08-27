@@ -102,8 +102,6 @@ public class Main {
   };
   private static final UniqueNameGenerator nameGenerator = new UniqueNameGenerator(possibleAdjectives, possibleNames);
 
-  // Get screen size for adaptive layout
-
   // Screen 1
   public static final Spielobjekt nameText = new Spielobjekt();
   public static final Spielobjekt agePlus = new Spielobjekt();
@@ -163,6 +161,7 @@ public class Main {
 
     final int start_x = screen_center_x - 500;
     final int end_x = screen_center_x + 500;
+
     // Screen1 objects
     // Spielobjekt agePlus = new Spielobjekt();
     agePlus.bildname = "graphics/button_plus.png";
@@ -302,15 +301,15 @@ public class Main {
     arrowLeft.positionY = image.positionY - 20 - arrowLeft.höhe / 2;
     ;
 
-    arrowRight.positionX = image.positionX + image_width - arrowRight.breite; // 40 + 750 + 10 = 800
-    arrowRight.positionY = image.positionY - 20 - arrowRight.höhe / 2; // Center vertically with the image
+    arrowRight.positionX = image.positionX + image_width - arrowRight.breite;
+    arrowRight.positionY = image.positionY - 20 - arrowRight.höhe / 2;
 
     // Text to the right of the image
-    textDescription.positionX = screen_center_x + 40; // 800 + 10 = 810
-    textDescription.positionY = start_y + vertical_spacing; // Align with image top
+    textDescription.positionX = screen_center_x + 40;
+    textDescription.positionY = start_y + vertical_spacing;
 
     // Next button
-    buttonNext.positionX = textDescription.positionX + 40; // 540 - 100 = 440
+    buttonNext.positionX = textDescription.positionX + 40;
     buttonNext.positionY = start_y + 3 * vertical_spacing;
 
     // Screen 3
@@ -344,7 +343,6 @@ public class Main {
 
     // Positioning for Screen 3
     // Timer
-    // Position timerText at top left
     timerText.positionX = end_x - timerText.breite;
     timerText.positionY = start_y;
 
@@ -367,17 +365,9 @@ public class Main {
     dankeText.positionX = start_x;
     dankeText.positionY = start_y + 2 * vertical_spacing;
 
-    // // Setup the game
-    // ImageManager imageManager = new ImageManager();
     imageManager.readImages(); // Load images from CSV file
 
     PlayerRecord currentPlayer = newPlayer(); // Create a new player object
-    // SessionRecord sessionRecord = new SessionRecord(sessionIdentifier);
-    // HashMap<Long, RoundRecord> RoundRecords = new HashMap<>(); // Store game
-    // records that then will be saved to a csv
-    // Long gameCount = sessionRecord.getSessionIdentifier(); // Counter for games
-    // played
-    // image.bildname = "images/heart.png"; // Placeholder image
     nameText.text = "Ihr Name ist: " + currentPlayer.getName();
 
     int currentMaskId = 0; // Placeholder for current mask id
@@ -457,24 +447,17 @@ public class Main {
         if (isSpielobjektBeiMaus(buttonStart)) {
           if (!Objects.equals(currentPlayer.getGender(), "")) {
 
+            // Print player info to console
             System.out.println("Starting game with player: " + currentPlayer.getGender() + " " + currentPlayer.getName()
                 + ", Age: " + currentPlayer.generateAgeText() + ", Medical Training: "
                 + currentPlayer.getMedicalTraining());
 
-            currentPlayer.saveToCSV(); // We save all the info on all the players that start(we collect all the data)
-                                       // later we
-                                       // can filter based on who actually finished the game
+            // We save all the info on all the players that start(we collect all the data),
+            // later we can filter based on who actually finished the game
+            currentPlayer.saveToCSV();
 
             setScreen(2);
-            currentMaskId = findNewImage(); // Get a new random image id
-            // currentMaskId = imageManager.getRandomImage(); // Get a random mask id
-            // String maskPath = imageManager.getMaskPath(currentMaskId); // Get the path
-            // for the image
-            // String ImagePath = imageManager.getImagePath(currentMaskId); // Get the path
-            // for the image
-            // imageSegmented.bildname = maskPath; // Set the image path
-            // image.bildname = ImagePath; // Set the image path for the second screen
-
+            currentMaskId = getRandomMask(); // Get a new random image id
           }
 
         }
@@ -484,7 +467,7 @@ public class Main {
           setScreen(3);
 
           // Start timer
-          elapsed_time = 0.0f; // Reset elapsed time
+          elapsed_time = 0.0f;
           timer = true;
         }
 
@@ -495,7 +478,7 @@ public class Main {
           setScreen(2);
           timer = false;
 
-          // Save the game record
+          // Save the round record
           RoundRecord round = new RoundRecord(
               currentMaskId,
               isSpielobjektBeiMaus(buttonJa),
@@ -504,25 +487,20 @@ public class Main {
               currentPlayer.getID(),
               currentPlayer.getName());
 
-          round.saveToCSV(); // Save the record to a CSV file for each round completed
+          round.saveToCSV();
 
-          currentMaskId = findNewImage();
+          // Increment the game count
+          current_repetition++;
 
-          // gameCount++; // Increment the game count
-          current_repetition++; // End of session logic
-
+          // End of game logic
           if (current_repetition >= repetitions_per_session) {
 
             setScreen(4);
             current_repetition = 0; // Reset game count for the next session
-
-            // Save data to files
-
-            // sessionRecord.addGames(RoundRecords);
-            // sessionRecord.updateScores();
-            // sessionRecord.saveToCSV();
           }
 
+          // Get a new mask for the next round
+          currentMaskId = getRandomMask();
         }
       } else {
 
@@ -532,7 +510,7 @@ public class Main {
 
       // Logic for timer
       if (timer == true) {
-        // Update elapsed time
+
         elapsed_time += update_frequency / 1000f; // Update the loop time (update frequency in seconds)
 
         // Update timer display
@@ -547,7 +525,7 @@ public class Main {
     }
   }
 
-  private static int findNewImage() {
+  private static int getRandomMask() {
 
     // Get a new random image id
     int newMaskId = imageManager.getRandomImage();
@@ -563,10 +541,12 @@ public class Main {
     imageSegmented.bildname = maskPath;
     image.bildname = imagePath;
 
+    // Return the new mask id
     return newMaskId;
   }
 
   private static PlayerRecord newPlayer() {
+
     // Create a new game session
     String playerName = nameGenerator.getUniqueName();
 
@@ -666,7 +646,7 @@ public class Main {
     spielfeld.hinzufügen(medicalTrainingText);
     spielfeld.hinzufügen(buttonStart);
 
-    current_screen = 1; // Update current screen to 1
+    current_screen = 1;
   }
 
   private static void addObjsScreen2() {
@@ -676,7 +656,7 @@ public class Main {
     spielfeld.hinzufügen(image);
     spielfeld.hinzufügen(buttonNext);
 
-    current_screen = 2; // Update current screen to 2
+    current_screen = 2;
 
   }
 
@@ -687,20 +667,18 @@ public class Main {
     spielfeld.hinzufügen(buttonNein);
     spielfeld.hinzufügen(buttonJa);
 
-    current_screen = 3; // Update current screen to 3
+    current_screen = 3;
   }
 
   private static void addObjsScreen4() {
     spielfeld.hinzufügen(dankeText);
 
-    current_screen = 4; // Update current screen to 4
+    current_screen = 4;
   }
 
+  // Is the spielobjekt at the mouse position?
   private static boolean isSpielobjektBeiMaus(Spielobjekt spielobjekt) {
-
-    // Is the spielobjekt at the mouse position?
     return spielfeld.spielobjektBeiMaus == spielobjekt;
-
   }
 
 }
