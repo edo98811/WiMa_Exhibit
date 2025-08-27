@@ -23,7 +23,7 @@ public class RoundRecord {
 
   // Fields
   private static float maxTime = 30f;
-  private static final String gamesFile = "round_records_test.csv"; // File name for saving round records
+  private static final String gamesFile = "round_records_test2.csv"; // File name for saving round records
   private int mask;
   private boolean buttonPressed;
   private boolean correctMask;

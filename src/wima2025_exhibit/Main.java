@@ -361,7 +361,7 @@ public class Main {
     buttonJa.positionY = buttonNein.positionY;
 
     // Screen 4
-    dankeText.text = "Danke für Ihre Teilnahme!\nDrücke den linken Pfeil für ein neues Spiel.";
+    dankeText.text = "Danke für Ihre Teilnahme!";
     dankeText.positionX = start_x;
     dankeText.positionY = start_y + 2 * vertical_spacing;
 
