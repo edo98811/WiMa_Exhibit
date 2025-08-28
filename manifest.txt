@@ -1,0 +1,2 @@
+Main-Class: wima2025_exhibit.Main
+
