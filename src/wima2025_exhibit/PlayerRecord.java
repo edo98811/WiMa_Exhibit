@@ -25,7 +25,7 @@ import java.io.PrintWriter;
 public class PlayerRecord {
 
   // Static field
-  public static String playerFile = "players.csv";
+  public static String playerFile = "players_records.csv";
 
   // Instance fields
   private String name;
@@ -78,7 +78,7 @@ public class PlayerRecord {
 
   public int getID() {
     // return System.currentTimeMillis() + (long) (Math.random() * 1000);
-    return (name + gender + medicalTraining + age).hashCode();
+    return Math.abs((name + gender + medicalTraining + age).hashCode());
   }
 
   public String generateAgeText() {

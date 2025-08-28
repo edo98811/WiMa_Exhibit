@@ -25,7 +25,7 @@ public class RoundRecord {
 
   // Fields
   private static float maxTime = 30f;
-  private static final String gamesFile = "round_records_test2.csv"; // File name for saving round records
+  private static final String gamesFile = "round_records.csv"; // File name for saving round records
   private int mask;
   private boolean buttonPressed;
   private boolean correctMask;
@@ -58,7 +58,7 @@ public class RoundRecord {
   // Method to generate a unique ID for the round
   public int getID() {
     // this.uniqueID = System.currentTimeMillis() + (long) (Math.random() * 1000);
-    return this.hashCode();
+    return Math.abs(this.hashCode());
   }
 
   // Static getter for maxTime
