@@ -3,6 +3,7 @@ package wima2025_exhibit;
 import java.io.*;
 import java.util.*;
 import java.nio.file.*;
+import java.util.stream.*;
 
 /**
  * The CSV file must have the following columns in this exact order:
@@ -47,17 +48,17 @@ public class ImageManager {
   // Each line is parsed and stored with the image id as the key.
   public void readImages() {
     try {
-      Files.lines(Paths.get(csvPath))
-          .filter(line -> !line.trim().isEmpty()) // Remove empty lines (after trimming spaces)
-          .map(line -> line.split(",")) // Split each line into columns using comma as the separator
-          .filter(parts -> parts.length == LINE_LENGTH) // Keep only lines with exactly 7 columns (skip malformed rows)
-          .forEach(parts -> { // Process each valid row
-            int id = Integer.parseInt(parts[0].trim()); // Parse the first column as the image ID
-            List<String> imageData = Arrays.stream(parts, 1, parts.length) // Extract remaining columns (columns 1 to end)
-                .map(String::trim)// trim whitespace
-                .toList(); // collect as a List
-            imagesById.put(id, new ArrayList<>(imageData)); // Store the image data in the map using ID as the key
-          });
+        Files.lines(Paths.get(csvPath))
+            .filter(line -> !line.trim().isEmpty()) // Remove empty lines
+            .map(line -> line.split(",")) // Split each line into columns
+            .filter(parts -> parts.length == LINE_LENGTH) // Keep only valid rows
+            .forEach(parts -> {
+                int id = Integer.parseInt(parts[0].trim());
+                List<String> imageData = Arrays.stream(parts, 1, parts.length)
+                        .map(String::trim)
+                        .collect(Collectors.toList()); // ✅ compatible
+                imagesById.put(id, new ArrayList<>(imageData));
+            });
     } catch (IOException e) {
       System.err.println("Error reading images from CSV: " + e.getMessage());
       System.exit(1); //

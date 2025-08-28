@@ -1,6 +1,5 @@
 package wima2025_exhibit;
 
-import java.awt.Color;
 import java.util.*;
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -45,6 +44,7 @@ class UniqueNameGenerator {
     }
   }
 }
+
 
 /*
  * Main class to run the game.
@@ -102,6 +102,10 @@ public class Main {
   };
   private static final UniqueNameGenerator nameGenerator = new UniqueNameGenerator(possibleAdjectives, possibleNames);
 
+  // // Game objects
+  public static final Spielobjekt restartButton = new Spielobjekt();
+
+  // Restart button
   // Screen 1
   public static final Spielobjekt nameText = new Spielobjekt();
   public static final Spielobjekt agePlus = new Spielobjekt();
@@ -162,6 +166,23 @@ public class Main {
     final int start_x = screen_center_x - 500;
     final int end_x = screen_center_x + 500;
 
+    // Position restart button and name text (common to all screens)
+    restartButton.positionX = screen_width - 450;
+    restartButton.positionY = screen_height - 110;
+    restartButton.breite = 400;
+    restartButton.höhe = 50;
+
+    // Spielobjekt ageText = new Spielobjekt();
+    nameText.text = "";
+    nameText.textgrosse = 20f;
+    nameText.positionX = screen_width - 750;
+    nameText.positionY = screen_height - 50;
+
+    // Restart button
+    restartButton.bildname = "graphics/button_erneut_starten.png";
+    restartButton.breite = 400;
+    restartButton.höhe = 100;
+
     // Screen1 objects
     // Spielobjekt agePlus = new Spielobjekt();
     agePlus.bildname = "graphics/button_plus.png";
@@ -172,10 +193,6 @@ public class Main {
     ageMinus.bildname = "graphics/button_minus.png";
     ageMinus.breite = checkbox_size;
     ageMinus.höhe = checkbox_size;
-
-    // Spielobjekt ageText = new Spielobjekt();
-    nameText.text = "";
-    nameText.textgrosse = 30f;
 
     // Spielobjekt ageText = new Spielobjekt();
     ageText.text = "Wie alt sind Sie? 25 Jahre";
@@ -198,7 +215,7 @@ public class Main {
     genderM.höhe = button_height;
 
     // Spielobjekt genderD = new Spielobjekt();
-    genderD.bildname = "graphics/button_divers_unselected.png";
+    // genderD.bildname = "graphics/button_divers_unselected.png";
     // genderD.text = "Divers";
     genderD.breite = button_width;
     genderD.höhe = button_height;
@@ -221,9 +238,10 @@ public class Main {
 
     // Screen 1 positions
     // Name Text
-    nameText.positionX = start_x + 250;
-    nameText.positionY = start_y;
-    nameText.textfarbe = Color.RED;
+    // nameText.positionX = start_x + 250;
+    // nameText.positionY = start_y;
+    // nameText.textfarbe = Color.RED;
+
     // Age Text
     ageText.positionX = start_x;
     ageText.positionY = start_y + 1 * vertical_spacing;
@@ -264,8 +282,8 @@ public class Main {
 
     // Screen 2
     // Spielobjekt textDescription = new Spielobjekt();
-    textDescription.text = "Task beschreibung...";
-    textDescription.textgrosse = 30f;
+    textDescription.text = "Der Pfeil zeigt auf ein Organ im MRT-Bild\n. Entscheide für dieses eine Organ, \nob die gezeigte Maske die Grenzen \ndes Organs präzise und vollständig abbildet. ";
+    textDescription.textgrosse = 25f;
 
     // Spielobjekt arrowRight = new Spielobjekt();
     arrowRight.bildname = "graphics/arrow_right.png";
@@ -299,7 +317,6 @@ public class Main {
     // Arrows at top-left and top-right of the image
     arrowLeft.positionX = image.positionX; // 40 - 50 - 10 = -20 (adjust if needed)
     arrowLeft.positionY = image.positionY - 20 - arrowLeft.höhe / 2;
-    ;
 
     arrowRight.positionX = image.positionX + image_width - arrowRight.breite;
     arrowRight.positionY = image.positionY - 20 - arrowRight.höhe / 2;
@@ -309,13 +326,13 @@ public class Main {
     textDescription.positionY = start_y + vertical_spacing;
 
     // Next button
-    buttonNext.positionX = textDescription.positionX + 40;
-    buttonNext.positionY = start_y + 3 * vertical_spacing;
+    buttonNext.positionX = textDescription.positionX;
+    buttonNext.positionY = textDescription.positionY + textDescription.höhe + 120;
 
     // Screen 3
     // Spielobjekt textFrage = new Spielobjekt();
     textFrage.text = "Identifiziert diese Maske die gewünschten \nBereiche des MRT-Bildes genau?";
-    textFrage.textgrosse = 20f;
+    textFrage.textgrosse = 25f;
 
     // Spielobjekt imageSegmented = new Spielobjekt();
     imageSegmented.bildname = "Test.png";
@@ -339,7 +356,7 @@ public class Main {
     buttonJa.höhe = button_height;
 
     textFrage.breite = 250;
-    textFrage.höhe = 100;
+    textFrage.höhe = 70;
 
     // Positioning for Screen 3
     // Timer
@@ -351,11 +368,12 @@ public class Main {
 
     // Text to the right of the image
     textFrage.positionX = screen_center_x + 40;
-    textFrage.positionY = start_y + vertical_spacing;
+    textFrage.positionY = start_y + vertical_spacing + 70; // To avoid having the button directly after the start button
+                                                           // and risk double click
 
     // Buttons below the text
     buttonNein.positionX = textFrage.positionX; // Align left with text
-    buttonNein.positionY = textFrage.positionY + textFrage.höhe + 40; // Space below text
+    buttonNein.positionY = textFrage.positionY + textFrage.höhe + 20; // Space below text
 
     buttonJa.positionX = buttonNein.positionX + buttonNein.breite + 20; // Next to Nein
     buttonJa.positionY = buttonNein.positionY;
@@ -366,14 +384,24 @@ public class Main {
     dankeText.positionY = start_y + 2 * vertical_spacing;
 
     imageManager.readImages(); // Load images from CSV file
-
-    PlayerRecord currentPlayer = newPlayer(); // Create a new player object
+    newGame();
+    PlayerRecord currentPlayer = new PlayerRecord(nameGenerator.getUniqueName()); // Create a new player with a unique
+                                                                                  // name
     nameText.text = "Ihr Name ist: " + currentPlayer.getName();
 
     int currentMaskId = 0; // Placeholder for current mask id
     boolean timer = false;
     int current_repetition = 0; // Placeholder for current game number
     boolean already_pressed = false; // To track if the mouse was already pressed to avoid multiple clicks
+
+    // Save an empty round (to create file for scoring app)
+    new RoundRecord(
+        0,
+        false,
+        true,
+        10f,
+        0,
+        "NullPlayer").saveToCSV();
 
     spielfeld.zeichnen(); // call the Zeichen function
 
@@ -383,10 +411,12 @@ public class Main {
       // Conditions that make the game restart
       // It restarts when the left mouse button is pressed or when the elapsed time
       // exceeds the maximum time and the timer is running
-      if (spielfeld.linksGedrückt || (elapsed_time >= RoundRecord.getMaxTime() && timer)) {
+      if (spielfeld.linksGedrückt || (elapsed_time >= RoundRecord.getMaxTime() && timer)
+          || isSpielobjektBeiMaus(restartButton)) {
         // RoundRecords = new HashMap<>();
         timer = false; // Stop the timer if time is up
-        currentPlayer = newPlayer();
+        newGame();
+        currentPlayer = new PlayerRecord(nameGenerator.getUniqueName());
         nameText.text = "Ihr Name ist: " + currentPlayer.getName();
         current_repetition = 0;
       }
@@ -545,10 +575,7 @@ public class Main {
     return newMaskId;
   }
 
-  private static PlayerRecord newPlayer() {
-
-    // Create a new game session
-    String playerName = nameGenerator.getUniqueName();
+  private static void newGame() {
 
     // Reset the screen 1 information
     genderF.bildname = "graphics/button_female_unselected.png";
@@ -558,9 +585,6 @@ public class Main {
 
     // Set screen to 1
     setScreen(1);
-    PlayerRecord player = new PlayerRecord(playerName);
-
-    return player;
   }
 
   private static void setScreen(int target_screen) {
@@ -596,10 +620,12 @@ public class Main {
         addObjsScreen4();
         break;
     }
+
+    // Update the current screen tracker
+    current_screen = target_screen;
   }
 
   private static void deleteObjScreen1() {
-    spielfeld.entfernen(nameText);
     spielfeld.entfernen(agePlus);
     spielfeld.entfernen(ageMinus);
     spielfeld.entfernen(ageText);
@@ -613,6 +639,9 @@ public class Main {
   }
 
   private static void deleteObjScreen2() {
+    spielfeld.entfernen(nameText);
+    spielfeld.entfernen(restartButton);
+
     spielfeld.entfernen(textDescription);
     spielfeld.entfernen(arrowRight);
     spielfeld.entfernen(arrowLeft);
@@ -621,6 +650,9 @@ public class Main {
   }
 
   private static void deleteObjScreen3() {
+    spielfeld.entfernen(nameText);
+    spielfeld.entfernen(restartButton);
+
     spielfeld.entfernen(textFrage);
     spielfeld.entfernen(imageSegmented);
     spielfeld.entfernen(timerText);
@@ -629,12 +661,14 @@ public class Main {
   }
 
   private static void deleteObjScreen4() {
+    spielfeld.entfernen(nameText);
+    spielfeld.entfernen(restartButton);
+
     spielfeld.entfernen(dankeText);
   }
 
   private static void addObjsScreen1() {
-
-    spielfeld.hinzufügen(nameText);
+    // spielfeld.hinzufügen(nameText);
     spielfeld.hinzufügen(agePlus);
     spielfeld.hinzufügen(ageMinus);
     spielfeld.hinzufügen(ageText);
@@ -645,35 +679,32 @@ public class Main {
     spielfeld.hinzufügen(medicalTrainingCheckBox);
     spielfeld.hinzufügen(medicalTrainingText);
     spielfeld.hinzufügen(buttonStart);
-
-    current_screen = 1;
   }
 
   private static void addObjsScreen2() {
+    spielfeld.hinzufügen(nameText);
+    spielfeld.hinzufügen(restartButton);
     spielfeld.hinzufügen(textDescription);
     spielfeld.hinzufügen(arrowRight);
     spielfeld.hinzufügen(arrowLeft);
     spielfeld.hinzufügen(image);
     spielfeld.hinzufügen(buttonNext);
-
-    current_screen = 2;
-
   }
 
   private static void addObjsScreen3() {
+    spielfeld.hinzufügen(nameText);
+    spielfeld.hinzufügen(restartButton);
     spielfeld.hinzufügen(textFrage);
     spielfeld.hinzufügen(imageSegmented);
     spielfeld.hinzufügen(timerText);
     spielfeld.hinzufügen(buttonNein);
     spielfeld.hinzufügen(buttonJa);
-
-    current_screen = 3;
   }
 
   private static void addObjsScreen4() {
+    spielfeld.hinzufügen(nameText);
+    spielfeld.hinzufügen(restartButton);
     spielfeld.hinzufügen(dankeText);
-
-    current_screen = 4;
   }
 
   // Is the spielobjekt at the mouse position?

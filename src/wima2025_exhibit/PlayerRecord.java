@@ -43,17 +43,15 @@ public class PlayerRecord {
 
   // Convert to CSV
   public String toCSV() {
-    return String.format("%d,%s,%s,%b,%d", getID(), name, gender, medicalTraining, age);
+    return String.format("%d;%s;%s;%b;%d", getID(), name, gender, medicalTraining, age);
   }
 
-  // Reset properties
   public void resetProperties() {
     this.gender = "Unspecified";
     this.medicalTraining = false;
     this.age = 0;
   }
 
-  // Set gender
   public void setGender(String gender) {
     if ("M".equals(gender) || "F".equals(gender) || "D".equals(gender)) {
       this.gender = gender;
@@ -83,10 +81,7 @@ public class PlayerRecord {
     return (name + gender + medicalTraining + age).hashCode();
   }
 
-  // Get age text
   public String generateAgeText() {
-    // return "Wie alt Sind Sie " + age * 1 + " - " + (age + 1) * 1 +
-    // " Jahre";
     if (age == 99) {
       return "Wie alt Sind Sie? 99+ Jahre";
     }

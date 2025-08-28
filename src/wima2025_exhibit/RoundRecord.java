@@ -19,6 +19,8 @@
  */
 package wima2025_exhibit;
 
+import java.util.Locale;
+
 public class RoundRecord {
 
   // Fields
@@ -30,9 +32,11 @@ public class RoundRecord {
   private float time;
   private int playerId;
   private String playerName;
+  private int roundID;
 
   // Constructor
-  public RoundRecord(int mask, boolean buttonPressed, boolean correctMask, float time, int playerId, String playerName) {
+  public RoundRecord(int mask, boolean buttonPressed, boolean correctMask, float time, int playerId,
+      String playerName) {
     this.mask = mask;
     this.buttonPressed = buttonPressed;
     this.correctMask = correctMask;
@@ -48,6 +52,7 @@ public class RoundRecord {
 
     this.playerId = playerId;
     this.playerName = playerName;
+    this.roundID = getID();
   }
 
   // Method to generate a unique ID for the round
@@ -74,6 +79,7 @@ public class RoundRecord {
 
   // Convert to CSV line
   public String toCSV() {
-    return String.format("%d,%s,%b,%b,%.2f,%s, %s", getID() ,mask, buttonPressed, correctMask, time, playerId, playerName);
+    return String.format(Locale.US, "%d,%s,%b,%b,%.2f,%s,%s", roundID, mask, buttonPressed, correctMask, time, playerId,
+        playerName);
   }
 }
