@@ -282,7 +282,7 @@ public class Main {
 
     // Screen 2
     // Spielobjekt textDescription = new Spielobjekt();
-    textDescription.text = "Der Pfeil zeigt auf ein Organ im MRT-Bild\n. Entscheide für dieses eine Organ, \nob die gezeigte Maske die Grenzen \ndes Organs präzise und vollständig abbildet. ";
+    textDescription.text = "Der Pfeil zeigt auf ein Organ im MRT-Bild.\nEntscheide für dieses eine Organ, \nob die gezeigte Maske die Grenzen \ndes Organs präzise und vollständig abbildet. ";
     textDescription.textgrosse = 25f;
 
     // Spielobjekt arrowRight = new Spielobjekt();
@@ -327,7 +327,7 @@ public class Main {
 
     // Next button
     buttonNext.positionX = textDescription.positionX;
-    buttonNext.positionY = textDescription.positionY + textDescription.höhe + 120;
+    buttonNext.positionY = textDescription.positionY + textDescription.höhe + 200;
 
     // Screen 3
     // Spielobjekt textFrage = new Spielobjekt();
@@ -368,7 +368,7 @@ public class Main {
 
     // Text to the right of the image
     textFrage.positionX = screen_center_x + 40;
-    textFrage.positionY = start_y + vertical_spacing + 70; // To avoid having the button directly after the start button
+    textFrage.positionY = start_y + vertical_spacing; // To avoid having the button directly after the start button
                                                            // and risk double click
 
     // Buttons below the text
@@ -412,7 +412,7 @@ public class Main {
       // It restarts when the left mouse button is pressed or when the elapsed time
       // exceeds the maximum time and the timer is running
       if (spielfeld.linksGedrückt || (elapsed_time >= RoundRecord.getMaxTime() && timer)
-          || isSpielobjektBeiMaus(restartButton)) {
+          || (isSpielobjektBeiMaus(restartButton) && spielfeld.linksGeklickt)) {
         // RoundRecords = new HashMap<>();
         timer = false; // Stop the timer if time is up
         newGame();
