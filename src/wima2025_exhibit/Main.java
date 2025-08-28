@@ -45,7 +45,6 @@ class UniqueNameGenerator {
   }
 }
 
-
 /*
  * Main class to run the game.
  * It initializes the game, sets up the screens, and handles user input.
@@ -70,7 +69,7 @@ public class Main {
   public static final Spielfeld spielfeld = new Spielfeld();
 
   // Possible names.. to add
-  // 10 scientists/personalities (gender balanced, some related to Mainz)
+  // 20 scientists/personalities (gender balanced, some related to Mainz)
   public static final String[] possibleNames = {
       "Gutenberg", // Johannes Gutenberg (Mainz)
       "Curie", // Marie Curie (female)
@@ -78,27 +77,67 @@ public class Main {
       "Hopper", // Grace Hopper (female)
       "Noether", // Emmy Noether (female, mathematician)
       "Lavoisier", // Antoine Lavoisier
-      "Kästner", // Erich Kästner (gender neutral)
+      "Kästnerb", // Erich Kästner (gender neutral)
       "Boehringer", // Albert Boehringer
       "Schott", // Otto Schott
       "Meitner", // Lise Meitner (female physicist)
       "Goeppert", // Maria Goeppert Mayer (female physicist)
       "Franklin", // Rosalind Franklin (female scientist)
-      "Lovelace" // Ada Lovelace (female mathematician)
+      "Lovelace", // Ada Lovelace (female mathematician),
+      "Planck", // Max Planck (physicist, German)
+      "Hahn", // Otto Hahn (chemist, German)
+      "Hilbert", // David Hilbert (mathematician, German)
+      "Fleming", // Alexander Fleming (discoverer of penicillin)
+      "Turing", // Alan Turing (computer scientist)
+      "Gauss", // Carl Friedrich Gauss (mathematician)
+      "Tesla", // Nikola Tesla (inventor, engineer)
+      "Bose", // Satyendra Nath Bose (physicist)
+      "Goodall", // Jane Goodall (female primatologist)
+      "Carson" // Rachel Carson (female environmentalist)
   };
 
-  // 10 adjectives (gender neutral, positive)
+  // 40 adjectives (gender neutral, positive)
   public static final String[] possibleAdjectives = {
-      "klug", // smart
-      "schnell", // fast
-      "kreativ", // creative
-      "mutig", // brave
-      "freundlich", // friendly
-      "neugierig", // curious
-      "geduldig", // patient
-      "witzig", // witty
-      "fleißig", // diligent
-      "ruhig" // calm
+      "Smart",
+      "Fast",
+      "Creative",
+      "Brave",
+      "Friendly",
+      "Curious",
+      "Patient",
+      "Witty",
+      "Diligent",
+      "Calm",
+      "Kind",
+      "Honest",
+      "Loyal",
+      "Generous",
+      "Energetic",
+      "Confident",
+      "Ambitious",
+      "Polite",
+      "Reliable",
+      "Thoughtful",
+      "Optimistic",
+      "Charming",
+      "Humble",
+      "Adventurous",
+      "Cheerful",
+      "Strong",
+      "Gentle",
+      "Determined",
+      "Independent",
+      "Bold",
+      "Sincere",
+      "Compassionate",
+      "Respectful",
+      "Playful",
+      "Gracious",
+      "Warmhearted",
+      "Tactful",
+      "Open-minded",
+      "Clever",
+      "Balanced"
   };
   private static final UniqueNameGenerator nameGenerator = new UniqueNameGenerator(possibleAdjectives, possibleNames);
 
@@ -369,7 +408,7 @@ public class Main {
     // Text to the right of the image
     textFrage.positionX = screen_center_x + 40;
     textFrage.positionY = start_y + vertical_spacing; // To avoid having the button directly after the start button
-                                                           // and risk double click
+                                                      // and risk double click
 
     // Buttons below the text
     buttonNein.positionX = textFrage.positionX; // Align left with text
@@ -413,7 +452,7 @@ public class Main {
       // exceeds the maximum time and the timer is running
       if (spielfeld.linksGedrückt || (elapsed_time >= RoundRecord.getMaxTime() && timer)
           || (isSpielobjektBeiMaus(restartButton) && spielfeld.linksGeklickt)) {
-        // RoundRecords = new HashMap<>();
+
         timer = false; // Stop the timer if time is up
         newGame();
         currentPlayer = new PlayerRecord(nameGenerator.getUniqueName());
@@ -509,15 +548,13 @@ public class Main {
           timer = false;
 
           // Save the round record
-          RoundRecord round = new RoundRecord(
+          new RoundRecord(
               currentMaskId,
               isSpielobjektBeiMaus(buttonJa),
               imageManager.isMaskCorrect(currentMaskId),
               elapsed_time,
               currentPlayer.getID(),
-              currentPlayer.getName());
-
-          round.saveToCSV();
+              currentPlayer.getName()).saveToCSV();
 
           // Increment the game count
           current_repetition++;
