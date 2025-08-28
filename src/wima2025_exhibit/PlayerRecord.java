@@ -43,7 +43,7 @@ public class PlayerRecord {
 
   // Convert to CSV
   public String toCSV() {
-    return String.format("%d;%s;%s;%b;%d", getID(), name, gender, medicalTraining, age);
+    return String.format("%d,%s,%s,%b,%d", getID(), name, gender, medicalTraining, age);
   }
 
   public void resetProperties() {
