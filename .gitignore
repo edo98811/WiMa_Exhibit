@@ -10,6 +10,7 @@ local.properties
 .settings/
 .loadpath
 .recommenders
+*.jar
 
 # External tool builders
 .externalToolBuilders/
@@ -51,3 +52,4 @@ local.properties
 *old*
 *images*
 *masks*
+
