@@ -2,7 +2,6 @@ package wima2025_exhibit;
 
 import java.io.*;
 import java.util.*;
-import java.nio.file.*;
 import java.util.stream.*;
 
 /**
@@ -43,34 +42,44 @@ public class ImageManager {
   private static int MASK_PATH = 2;
   private static int IMAGE_PATH = 1;
   private static int CORRECT_MASK = 6;
-  
+
   // Reads image data from the CSV file and populates the imagesById map.
   // Each line is parsed and stored with the image id as the key.
-  public void readImages() {
-    try {
-        Files.lines(Paths.get(csvPath))
-            .filter(line -> !line.trim().isEmpty()) // Remove empty lines
-            .map(line -> line.split(",")) // Split each line into columns
-            .filter(parts -> parts.length == LINE_LENGTH) // Keep only valid rows
-            .forEach(parts -> {
-                int id = Integer.parseInt(parts[0].trim());
-                List<String> imageData = Arrays.stream(parts, 1, parts.length)
+public void readImages() {
+    try (InputStream in = getClass().getResourceAsStream(csvPath)) {
+        if (in == null) {
+            System.err.println("CSV resource not found: " + csvPath);
+            System.exit(1);
+        }
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
+            reader.lines()
+                .filter(line -> !line.trim().isEmpty()) // Remove empty lines
+                .map(line -> line.split(","))           // Split each line into columns
+                .filter(parts -> parts.length == LINE_LENGTH) // Keep only valid rows
+                .forEach(parts -> {
+                    int id = Integer.parseInt(parts[0].trim());
+                    List<String> imageData = Arrays.stream(parts, 1, parts.length)
                         .map(String::trim)
-                        .collect(Collectors.toList()); // ✅ compatible
-                imagesById.put(id, new ArrayList<>(imageData));
-            });
+                        .collect(Collectors.toList());
+                    imagesById.put(id, new ArrayList<>(imageData));
+                });
+        }
     } catch (IOException e) {
-      System.err.println("Error reading images from CSV: " + e.getMessage());
-      System.exit(1); //
+        System.err.println("Error reading images from CSV: " + e.getMessage());
+        System.exit(1);
     }
+
     if (imagesById.isEmpty()) {
-      System.err.println("No images found in the CSV file or file is empty or wrongly structured.");
-      System.exit(1); // Exit if no images are found
+        System.err.println("No images found in the CSV file or file is empty or wrongly structured.");
+        System.exit(1);
     } else {
-      System.out.println("Images loaded successfully. Total images: " + imagesById.size());
+        System.out.println("Images loaded successfully. Total images: " + imagesById.size());
     }
+
     ImagesFoundHead();
-  }
+}
+
 
   public void ImagesFoundHead() {
     for (Map.Entry<Integer, ArrayList<String>> entry : imagesById.entrySet()) {
