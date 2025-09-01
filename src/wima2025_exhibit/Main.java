@@ -61,8 +61,8 @@ public class Main {
    */
 
   // Constants
-  public static final int repetitions_per_session = 20; // Number of games per session
-  public static final int update_frequency = 40; // How often to update the game state in milliseconds
+  public static final int repetitionsPerSession = 20; // Number of games per session
+  public static final int updateFrequency = 40; // How often to update the game state in milliseconds
   public static final int sessionIdentifier = 1;
 
   // Define spielfeld
@@ -187,35 +187,35 @@ public class Main {
 
     // Get screen size for adaptive layout
     Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    final int screen_width = (int) screenSize.getWidth();
-    final int screen_height = (int) screenSize.getHeight();
+    final int screenWIdth = (int) screenSize.getWidth();
+    final int screenHeight = (int) screenSize.getHeight();
 
     // Constants for layout
-    final int screen_center_x = screen_width / 2;
-    final int vertical_spacing = screen_height / 7;
-    final int start_y = screen_height / 6;
+    final int screenCenterX = screenWIdth / 2;
+    final int verticalSpacing = screenHeight / 7;
+    final int startY = screenHeight / 6;
 
-    final int button_width = 200;
-    final int button_height = 100;
-    final int checkbox_size = 50;
+    final int buttonWidth = 200;
+    final int buttonHeight = 100;
+    final int checkboxSize = 50;
 
-    final int image_height = 700;
-    final int image_width = 500;
+    final int imageHeight = 700;
+    final int imageWidth = 500;
 
-    final int start_x = screen_center_x - 500;
-    final int end_x = screen_center_x + 500;
+    final int startX = screenCenterX - 500;
+    final int endX = screenCenterX + 500;
 
     // Position restart button and name text (common to all screens)
-    restartButton.positionX = screen_width - 450;
-    restartButton.positionY = screen_height - 110;
+    restartButton.positionX = screenWIdth - 450;
+    restartButton.positionY = screenHeight - 110;
     restartButton.breite = 400;
     restartButton.höhe = 50;
 
     // Spielobjekt ageText = new Spielobjekt();
     nameText.text = "";
     nameText.textgrosse = 20f;
-    nameText.positionX = screen_width - 750;
-    nameText.positionY = screen_height - 50;
+    nameText.positionX = screenWIdth - 750;
+    nameText.positionY = screenHeight - 50;
 
     // Restart button
     restartButton.bildname = "graphics/button_erneut_starten.png";
@@ -225,13 +225,13 @@ public class Main {
     // Screen1 objects
     // Spielobjekt agePlus = new Spielobjekt();
     agePlus.bildname = "graphics/button_plus.png";
-    agePlus.breite = checkbox_size;
-    agePlus.höhe = checkbox_size;
+    agePlus.breite = checkboxSize;
+    agePlus.höhe = checkboxSize;
 
     // Spielobjekt ageMinus = new Spielobjekt();
     ageMinus.bildname = "graphics/button_minus.png";
-    ageMinus.breite = checkbox_size;
-    ageMinus.höhe = checkbox_size;
+    ageMinus.breite = checkboxSize;
+    ageMinus.höhe = checkboxSize;
 
     // Spielobjekt ageText = new Spielobjekt();
     ageText.text = "Wie alt sind Sie? 25 Jahre";
@@ -244,80 +244,80 @@ public class Main {
     // Spielobjekt genderF = new Spielobjekt();
     genderF.bildname = "graphics/button_female_unselected.png";
     // genderF.text = "Weiblich";
-    genderF.breite = button_width;
-    genderF.höhe = button_height;
+    genderF.breite = buttonWidth;
+    genderF.höhe = buttonHeight;
 
     // Spielobjekt genderM = new Spielobjekt();
     genderM.bildname = "graphics/button_male_unselected.png";
     // genderM.text = "Männlich";
-    genderM.breite = button_width;
-    genderM.höhe = button_height;
+    genderM.breite = buttonWidth;
+    genderM.höhe = buttonHeight;
 
     // Spielobjekt genderD = new Spielobjekt();
     // genderD.bildname = "graphics/button_divers_unselected.png";
     // genderD.text = "Divers";
-    genderD.breite = button_width;
-    genderD.höhe = button_height;
+    genderD.breite = buttonWidth;
+    genderD.höhe = buttonHeight;
 
     // Spielobjekt medicalTrainingCheckBoxFalse = new Spielobjekt();
     medicalTrainingCheckBox.bildname = "graphics/checkbox_unchecked.png";
-    medicalTrainingCheckBox.breite = checkbox_size;
-    medicalTrainingCheckBox.höhe = checkbox_size;
+    medicalTrainingCheckBox.breite = checkboxSize;
+    medicalTrainingCheckBox.höhe = checkboxSize;
 
     // Spielobjekt medicalTrainingText = new Spielobjekt();
     medicalTrainingText.text = "Haben Sie eine medizinische Ausbildung?";
     medicalTrainingText.textgrosse = 30f;
-    medicalTrainingText.breite = checkbox_size;
-    medicalTrainingText.höhe = checkbox_size;
+    medicalTrainingText.breite = checkboxSize;
+    medicalTrainingText.höhe = checkboxSize;
 
     // Spielobjekt buttonStart = new Spielobjekt();
     buttonStart.bildname = "graphics/button_start.png";
-    buttonStart.breite = button_width;
-    buttonStart.höhe = button_height;
+    buttonStart.breite = buttonWidth;
+    buttonStart.höhe = buttonHeight;
 
     // Screen 1 positions
     // Name Text
-    // nameText.positionX = start_x + 250;
-    // nameText.positionY = start_y;
+    // nameText.positionX = startX + 250;
+    // nameText.positionY = startY;
     // nameText.textfarbe = Color.RED;
 
     // Age Text
-    ageText.positionX = start_x;
-    ageText.positionY = start_y + 1 * vertical_spacing;
+    ageText.positionX = startX;
+    ageText.positionY = startY + 1 * verticalSpacing;
 
     // Age Minus Button
-    ageMinus.positionX = end_x - checkbox_size - 100;
-    ageMinus.positionY = start_y + 1 * vertical_spacing - checkbox_size / 2 - 15;
+    ageMinus.positionX = endX - checkboxSize - 100;
+    ageMinus.positionY = startY + 1 * verticalSpacing - checkboxSize / 2 - 15;
 
     // Age Plus Button
-    agePlus.positionX = end_x - checkbox_size;
-    agePlus.positionY = start_y + 1 * vertical_spacing - checkbox_size / 2 - 15;
+    agePlus.positionX = endX - checkboxSize;
+    agePlus.positionY = startY + 1 * verticalSpacing - checkboxSize / 2 - 15;
 
     // Gender Text
-    genderText.positionX = start_x;
-    genderText.positionY = start_y + 2 * vertical_spacing;
+    genderText.positionX = startX;
+    genderText.positionY = startY + 2 * verticalSpacing;
 
     // Gender Buttons
-    genderF.positionX = end_x - 40 - 3 * button_width;
-    genderF.positionY = start_y + 2 * vertical_spacing - button_height / 2 - 15;
+    genderF.positionX = endX - 40 - 3 * buttonWidth;
+    genderF.positionY = startY + 2 * verticalSpacing - buttonHeight / 2 - 15;
 
-    genderM.positionX = end_x - 20 - 2 * button_width;
-    genderM.positionY = start_y + 2 * vertical_spacing - button_height / 2 - 15;
+    genderM.positionX = endX - 20 - 2 * buttonWidth;
+    genderM.positionY = startY + 2 * verticalSpacing - buttonHeight / 2 - 15;
 
-    genderD.positionX = end_x - button_width;
-    genderD.positionY = start_y + 2 * vertical_spacing - button_height / 2 - 15;
+    genderD.positionX = endX - buttonWidth;
+    genderD.positionY = startY + 2 * verticalSpacing - buttonHeight / 2 - 15;
 
     // Medical Training Text
-    medicalTrainingText.positionX = start_x;
-    medicalTrainingText.positionY = start_y + 3 * vertical_spacing;
+    medicalTrainingText.positionX = startX;
+    medicalTrainingText.positionY = startY + 3 * verticalSpacing;
 
     // Checkbox
-    medicalTrainingCheckBox.positionX = end_x - checkbox_size;
-    medicalTrainingCheckBox.positionY = start_y + 3 * vertical_spacing - checkbox_size / 2 - 15;
+    medicalTrainingCheckBox.positionX = endX - checkboxSize;
+    medicalTrainingCheckBox.positionY = startY + 3 * verticalSpacing - checkboxSize / 2 - 15;
 
     // Start Button
-    buttonStart.positionX = screen_center_x - button_width / 2;
-    buttonStart.positionY = start_y + 4 * vertical_spacing;
+    buttonStart.positionX = screenCenterX - buttonWidth / 2;
+    buttonStart.positionY = startY + 4 * verticalSpacing;
 
     // Screen 2
     // Spielobjekt textDescription = new Spielobjekt();
@@ -340,29 +340,29 @@ public class Main {
 
     // Spielobjekt image = new Spielobjekt();
     image.bildname = "Test.png";
-    image.breite = image_width;
-    image.höhe = image_height;
+    image.breite = imageWidth;
+    image.höhe = imageHeight;
 
     // Spielobjekt buttonNext = new Spielobjekt();
     buttonNext.bildname = "graphics/button_next.png";
-    buttonNext.breite = button_width;
-    buttonNext.höhe = button_height;
+    buttonNext.breite = buttonWidth;
+    buttonNext.höhe = buttonHeight;
 
     // Positioning for Screen 2
     // Image on the left side
-    image.positionX = screen_center_x - image_width - 40; // Center the image on the left side
-    image.positionY = start_y;
+    image.positionX = screenCenterX - imageWidth - 40; // Center the image on the left side
+    image.positionY = startY;
 
     // Arrows at top-left and top-right of the image
     arrowLeft.positionX = image.positionX; // 40 - 50 - 10 = -20 (adjust if needed)
     arrowLeft.positionY = image.positionY - 20 - arrowLeft.höhe / 2;
 
-    arrowRight.positionX = image.positionX + image_width - arrowRight.breite;
+    arrowRight.positionX = image.positionX + imageWidth - arrowRight.breite;
     arrowRight.positionY = image.positionY - 20 - arrowRight.höhe / 2;
 
     // Text to the right of the image
-    textDescription.positionX = screen_center_x + 40;
-    textDescription.positionY = start_y + vertical_spacing;
+    textDescription.positionX = screenCenterX + 40;
+    textDescription.positionY = startY + verticalSpacing;
 
     // Next button
     buttonNext.positionX = textDescription.positionX;
@@ -375,39 +375,39 @@ public class Main {
 
     // Spielobjekt imageSegmented = new Spielobjekt();
     imageSegmented.bildname = "Test.png";
-    imageSegmented.breite = image_width;
-    imageSegmented.höhe = image_height;
+    imageSegmented.breite = imageWidth;
+    imageSegmented.höhe = imageHeight;
 
     // Spielobjekt timer = new Spielobjekt();
     timerText.text = "Timer";
     timerText.textgrosse = 20f;
-    timerText.breite = 200;
+    timerText.breite = 0;
     timerText.höhe = 50;
 
     // Spielobjekt buttonNein = new Spielobjekt();
     buttonNein.bildname = "graphics/button_nein.png";
-    buttonNein.breite = button_width;
-    buttonNein.höhe = button_height;
+    buttonNein.breite = buttonWidth;
+    buttonNein.höhe = buttonHeight;
 
     // Spielobjekt buttonJa = new Spielobjekt();
     buttonJa.bildname = "graphics/button_ja.png";
-    buttonJa.breite = button_width;
-    buttonJa.höhe = button_height;
+    buttonJa.breite = buttonWidth;
+    buttonJa.höhe = buttonHeight;
 
     textFrage.breite = 250;
     textFrage.höhe = 70;
 
     // Positioning for Screen 3
     // Timer
-    timerText.positionX = end_x - timerText.breite;
-    timerText.positionY = start_y;
+    timerText.positionX = endX - timerText.breite;
+    timerText.positionY = startY;
 
-    imageSegmented.positionX = screen_center_x - image_width - 40; // Center the image on the left side
-    imageSegmented.positionY = start_y;
+    imageSegmented.positionX = screenCenterX - imageWidth - 40; // Center the image on the left side
+    imageSegmented.positionY = startY;
 
     // Text to the right of the image
-    textFrage.positionX = screen_center_x + 40;
-    textFrage.positionY = start_y + vertical_spacing; // To avoid having the button directly after the start button
+    textFrage.positionX = screenCenterX + 40;
+    textFrage.positionY = startY + verticalSpacing; // To avoid having the button directly after the start button
                                                       // and risk double click
 
     // Buttons below the text
@@ -419,8 +419,8 @@ public class Main {
 
     // Screen 4
     dankeText.text = "Danke für Ihre Teilnahme!";
-    dankeText.positionX = start_x;
-    dankeText.positionY = start_y + 2 * vertical_spacing;
+    dankeText.positionX = startX;
+    dankeText.positionY = startY + 2 * verticalSpacing;
 
     imageManager.readImages(); // Load images from CSV file
     newGame();
@@ -430,8 +430,8 @@ public class Main {
 
     int currentMaskId = 0; // Placeholder for current mask id
     boolean timer = false;
-    int current_repetition = 0; // Placeholder for current game number
-    boolean already_pressed = false; // To track if the mouse was already pressed to avoid multiple clicks
+    int currentRepetition = 0; // Placeholder for current game number
+    boolean alreadyPressed = false; // To track if the mouse was already pressed to avoid multiple clicks
 
     // Save an empty round (to create file for scoring app)
     new RoundRecord(
@@ -457,14 +457,14 @@ public class Main {
         newGame();
         currentPlayer = new PlayerRecord(nameGenerator.getUniqueName());
         nameText.text = "Ihr Name ist: " + currentPlayer.getName();
-        current_repetition = 0;
+        currentRepetition = 0;
       }
 
       // WHen the mouse is clicked
-      if (spielfeld.linksGeklickt && !already_pressed) {
+      if (spielfeld.linksGeklickt && !alreadyPressed) {
 
         // Set to true to avoid multiple clicks
-        already_pressed = true;
+        alreadyPressed = true;
 
         // Screen 1
         // Select and show age
@@ -557,13 +557,13 @@ public class Main {
               currentPlayer.getName()).saveToCSV();
 
           // Increment the game count
-          current_repetition++;
+          currentRepetition++;
 
           // End of game logic
-          if (current_repetition >= repetitions_per_session) {
+          if (currentRepetition >= repetitionsPerSession) {
 
             setScreen(4);
-            current_repetition = 0; // Reset game count for the next session
+            currentRepetition = 0; // Reset game count for the next session
           }
 
           // Get a new mask for the next round
@@ -572,13 +572,13 @@ public class Main {
       } else {
 
         // Reset the pressed flag if the mouse is released
-        already_pressed = false;
+        alreadyPressed = false;
       }
 
       // Logic for timer
       if (timer == true) {
 
-        elapsed_time += update_frequency / 1000f; // Update the loop time (update frequency in seconds)
+        elapsed_time += updateFrequency / 1000f; // Update the loop time (update frequency in seconds)
 
         // Update timer display
         timerText.text = String.format("Timer: %.1f", RoundRecord.getMaxTime() - elapsed_time);
@@ -588,10 +588,16 @@ public class Main {
       spielfeld.zeichnen();
 
       // Etwas warten
-      spielfeld.warten(update_frequency);
+      spielfeld.warten(updateFrequency);
     }
   }
 
+  /**
+   * Selects a new random mask and image, updates the corresponding image paths,
+   * and returns the ID of the selected mask.
+   *
+   * @return the ID of the newly selected mask
+   */
   private static int getRandomMask() {
 
     // Get a new random image id
@@ -745,8 +751,8 @@ public class Main {
   }
 
   // Is the spielobjekt at the mouse position?
-  private static boolean isSpielobjektBeiMaus(Spielobjekt spielobjekt) {
-    return spielfeld.spielobjektBeiMaus == spielobjekt;
+  private static boolean isSpielobjektBeiMaus(Spielobjekt spielObjekt) {
+    return spielfeld.spielobjektBeiMaus == spielObjekt;
   }
 
 }
