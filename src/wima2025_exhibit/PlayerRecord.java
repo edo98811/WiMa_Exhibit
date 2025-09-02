@@ -3,13 +3,13 @@
  * Stores information about the player's name, gender, medical training status, and age.
  *
  * The CSV file will have the following columns in this exact order:
- * 
+ *
  * uniqueID (long)          - unique identifier for the player
  * name (String)            - name of the player
  * gender (String)          - gender of the player ("M", "F", "D")
  * medicalTraining (boolean)- whether the player has medical training
  * age (int)                - age of the player
- * 
+ *
  * Example CSV line:
  * 1717691234567,John Doe,M,true,25
  *
@@ -76,6 +76,10 @@ public class PlayerRecord {
     return name;
   }
 
+  public int getAge() {
+  return age;
+  }
+
   public int getID() {
     // return System.currentTimeMillis() + (long) (Math.random() * 1000);
     return Math.abs((name + gender + medicalTraining + age).hashCode());
@@ -83,9 +87,9 @@ public class PlayerRecord {
 
   public String generateAgeText() {
     if (age == 99) {
-      return "Wie alt Sind Sie? 99+ Jahre";
+      return "99+ Jahre alt";
     }
-    return "Wie alt Sind Sie? " + age + " Jahre";
+    return  age + " Jahre alt";
   }
 
   public void increaseAge() {

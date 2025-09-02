@@ -3,8 +3,11 @@ package wima2025_exhibit;
 import java.util.*;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.awt.Color;
+import java.util.HashMap;
+import java.util.Map;
 /*
-* Important notes about the program: 
+* Important notes about the program:
 * the info on how the csv should be structured are in the class related to each object that then is saved (Round, Player)
 * The info on how the csv should be structured for the images is in the ImageManager class
 * The relative paths are relative to the source foler of the project:  src/wima2025_exhibit/images
@@ -56,7 +59,7 @@ class UniqueNameGenerator {
 public class Main {
   /**
    * Einstiegspunkt des Programms.
-   * 
+   *
    * @param args Kommandozeilenparameter
    */
 
@@ -149,6 +152,7 @@ public class Main {
   public static final Spielobjekt nameText = new Spielobjekt();
   public static final Spielobjekt agePlus = new Spielobjekt();
   public static final Spielobjekt ageMinus = new Spielobjekt();
+  public static final Spielobjekt agePrefixText = new Spielobjekt();
   public static final Spielobjekt ageText = new Spielobjekt();
   public static final Spielobjekt genderText = new Spielobjekt();
   public static final Spielobjekt genderF = new Spielobjekt();
@@ -157,6 +161,10 @@ public class Main {
   public static final Spielobjekt medicalTrainingCheckBox = new Spielobjekt();
   public static final Spielobjekt medicalTrainingText = new Spielobjekt();
   public static final Spielobjekt buttonStart = new Spielobjekt();
+  public static final Spielobjekt headerImage = new Spielobjekt();
+  public static final Spielobjekt headerText = new Spielobjekt();
+  public static final Spielobjekt descriptionText = new Spielobjekt();
+  static Spielobjekt ageCombinedText = new Spielobjekt();
 
   // Screen 2
   public static final Spielobjekt textDescription = new Spielobjekt();
@@ -193,7 +201,7 @@ public class Main {
     // Constants for layout
     final int screenCenterX = screenWIdth / 2;
     final int verticalSpacing = screenHeight / 7;
-    final int startY = screenHeight / 6;
+    final int startY = screenHeight / 4;
 
     final int buttonWidth = 200;
     final int buttonHeight = 100;
@@ -223,6 +231,30 @@ public class Main {
     restartButton.höhe = 100;
 
     // Screen1 objects
+    // Header image
+        headerImage.bildname = "graphics/header_logo.png"; // Replace with actual file path**
+        headerImage.breite = 300;
+        headerImage.höhe = 300;
+        headerImage.positionX = 50;
+        headerImage.positionY = 50;
+        headerText.textfarbe = new Color(0, 0, 87);
+
+        // Header text
+        headerText.text = "Willkommen zum Maskenball-Spiel!";
+        headerText.textgrosse = 60f;
+        headerText.positionX = headerImage.positionX + headerImage.breite + 20;
+
+        float imageCenterY = headerImage.positionY + headerImage.höhe / 2;
+        float headerTextHeight = 60f; // approx height
+        headerText.positionY = (int)(imageCenterY - headerTextHeight / 2);
+
+        // Description text (below header text)
+        descriptionText.text = "Bitte geben Sie die folgenden Informationen an, bevor Sie das Spiel starten.";
+        descriptionText.textgrosse = 30f;
+        descriptionText.textfarbe = new Color(0, 0, 128);
+        descriptionText.positionX = headerText.positionX;
+        descriptionText.positionY = (int)(headerText.positionY + headerTextHeight + 10);
+
     // Spielobjekt agePlus = new Spielobjekt();
     agePlus.bildname = "graphics/button_plus.png";
     agePlus.breite = checkboxSize;
@@ -234,8 +266,12 @@ public class Main {
     ageMinus.höhe = checkboxSize;
 
     // Spielobjekt ageText = new Spielobjekt();
-    ageText.text = "Wie alt sind Sie? 25 Jahre";
+    agePrefixText.text = "Wie alt sind Sie?";
+    agePrefixText.textgrosse = 30f;
+
+    ageText.text = "25 Jahre alt";
     ageText.textgrosse = 30f;
+    ageText.textfarbe = new Color(0, 0, 128);
 
     // Spielobjekt genderText = new Spielobjekt();
     genderText.text = "Wie ist Ihr Geschlecht?";
@@ -281,8 +317,12 @@ public class Main {
     // nameText.positionY = startY;
     // nameText.textfarbe = Color.RED;
 
+     // Age Prefix Text
+    agePrefixText.positionX = startX;
+    agePrefixText.positionY = startY + 1 * verticalSpacing;
+
     // Age Text
-    ageText.positionX = startX;
+    ageText.positionX = startX + 300 ;
     ageText.positionY = startY + 1 * verticalSpacing;
 
     // Age Minus Button
@@ -321,7 +361,6 @@ public class Main {
 
     // Screen 2
     // Spielobjekt textDescription = new Spielobjekt();
-    textDescription.text = "Der Pfeil zeigt auf ein Organ im MRT-Bild.\nEntscheide für dieses eine Organ, \nob die gezeigte Maske die Grenzen \ndes Organs präzise und vollständig abbildet. ";
     textDescription.textgrosse = 25f;
 
     // Spielobjekt arrowRight = new Spielobjekt();
@@ -370,7 +409,7 @@ public class Main {
 
     // Screen 3
     // Spielobjekt textFrage = new Spielobjekt();
-    textFrage.text = "Identifiziert diese Maske die gewünschten \nBereiche des MRT-Bildes genau?";
+    textFrage.text = "Identifiziert diese Maske das gewünschte Organ im Bild genau?";
     textFrage.textgrosse = 25f;
 
     // Spielobjekt imageSegmented = new Spielobjekt();
@@ -426,7 +465,10 @@ public class Main {
     newGame();
     PlayerRecord currentPlayer = new PlayerRecord(nameGenerator.getUniqueName()); // Create a new player with a unique
                                                                                   // name
-    nameText.text = "Ihr Name ist: " + currentPlayer.getName();
+    nameText.text = "Ihr Spiel Name ist: " + currentPlayer.getName();
+    nameText.positionX = startX;
+    nameText.textgrosse = 30f;
+    nameText.textfarbe = new Color(0, 0, 128);
 
     int currentMaskId = 0; // Placeholder for current mask id
     boolean timer = false;
@@ -456,7 +498,7 @@ public class Main {
         timer = false; // Stop the timer if time is up
         newGame();
         currentPlayer = new PlayerRecord(nameGenerator.getUniqueName());
-        nameText.text = "Ihr Name ist: " + currentPlayer.getName();
+        nameText.text = "Ihr Spiel Name ist: " + currentPlayer.getName();
         currentRepetition = 0;
       }
 
@@ -514,7 +556,10 @@ public class Main {
 
         // Start the game
         if (isSpielobjektBeiMaus(buttonStart)) {
-          if (!Objects.equals(currentPlayer.getGender(), "")) {
+            boolean hasGender = !Objects.equals(currentPlayer.getGender(), "");
+            boolean hasAge = currentPlayer.getAge() > 0;
+            boolean hasMedical = currentPlayer.getMedicalTraining();
+          if (hasGender && hasAge) {
 
             // Print player info to console
             System.out.println("Starting game with player: " + currentPlayer.getGender() + " " + currentPlayer.getName()
@@ -592,6 +637,15 @@ public class Main {
     }
   }
 
+  private static final Map<String, String> organTranslationMap = new HashMap<>();
+  static {
+      organTranslationMap.put("heart", "Herz");
+      organTranslationMap.put("lung", "Lunge");
+      organTranslationMap.put("liver", "Leber");
+      organTranslationMap.put("stomach", "Magen");
+      organTranslationMap.put("kidney", "Niere");
+  }
+
   /**
    * Selects a new random mask and image, updates the corresponding image paths,
    * and returns the ID of the selected mask.
@@ -613,6 +667,17 @@ public class Main {
     // Update the images
     imageSegmented.bildname = maskPath;
     image.bildname = imagePath;
+
+  // Dynamically update organ name
+    String organName = imageManager.getOrgan(newMaskId);
+    String organNameGerman = organTranslationMap.getOrDefault(organName, organName);
+
+    if (organNameGerman == null) {
+        organNameGerman = "unbekanntes Organ";
+    }
+    textDescription.text = "Der Pfeil zeigt auf ein Organ (" + organNameGerman + ") im medizinischen Bild.\n" +
+        "Entscheide für dieses eine Organ, ob die gezeigte Maske\n" +
+        "die Grenzen des Organs präzise und vollständig abbildet.\n" ;
 
     // Return the new mask id
     return newMaskId;
@@ -669,6 +734,10 @@ public class Main {
   }
 
   private static void deleteObjScreen1() {
+    spielfeld.entfernen(headerImage);
+    spielfeld.entfernen(headerText);
+    spielfeld.entfernen(descriptionText);
+    spielfeld.entfernen(agePrefixText);
     spielfeld.entfernen(agePlus);
     spielfeld.entfernen(ageMinus);
     spielfeld.entfernen(ageText);
@@ -711,9 +780,13 @@ public class Main {
   }
 
   private static void addObjsScreen1() {
+    spielfeld.hinzufügen(headerImage);
+    spielfeld.hinzufügen(headerText);
+    spielfeld.hinzufügen(descriptionText);
     // spielfeld.hinzufügen(nameText);
     spielfeld.hinzufügen(agePlus);
     spielfeld.hinzufügen(ageMinus);
+    spielfeld.hinzufügen(agePrefixText);
     spielfeld.hinzufügen(ageText);
     spielfeld.hinzufügen(genderText);
     spielfeld.hinzufügen(genderF);

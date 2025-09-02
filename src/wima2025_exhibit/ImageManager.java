@@ -6,7 +6,7 @@ import java.util.stream.*;
 
 /**
  * The CSV file must have the following columns in this exact order:
- * 
+ *
  * id (int) - unique identifier for the mask
  * path (String) - relative path to the image file
  * mask_path (String) - relative path to the mask file
@@ -15,10 +15,10 @@ import java.util.stream.*;
  * etc.)
  * visual_type (String) - visualization type (e.g., outline, filled, etc.)
  * correct (boolean) - whether the mask is correct or not
- * 
+ *
  * Example CSV line:
  * 123,images/lung.png,images/lung_segmented.png,lung,correct,outline,true
- * 
+ *
  * The ArrayList<String> for each image id contains:
  * [0] patientID (image file path)
  * [1] path (image file path)
@@ -27,7 +27,7 @@ import java.util.stream.*;
  * [4] mask_type
  * [5] visual_type
  * [6] correct (as string "true"/"false")
- * 
+ *
  * Images are stored in a HashMap with the id as the key and an ArrayList of the
  * properties as the value.
  */
@@ -42,6 +42,7 @@ public class ImageManager {
   private static int MASK_PATH = 2;
   private static int IMAGE_PATH = 1;
   private static int CORRECT_MASK = 6;
+  private static int ORGAN = 3;
 
   // Reads image data from the CSV file and populates the imagesById map.
   // Each line is parsed and stored with the image id as the key.
@@ -117,6 +118,15 @@ public void readImages() {
     }
     return Boolean.parseBoolean(imageData.get(CORRECT_MASK)); // 'correct' is the last element
   }
+
+  //gets organ name
+  public String getOrgan(int id) {
+     ArrayList<String> imageData = imagesById.get(id);
+     if (imageData != null && imageData.size() > ORGAN) {
+       return imageData.get(ORGAN);
+     }
+     return null;
+   }
 
   // Determines if the user's guess (buttonPressed) matches the actual correctness
   // of the mask.
