@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -e # The script will stop right away when a command fails, instead of continuing.
 
 SRC_DIR=src
 BIN_DIR=bin
