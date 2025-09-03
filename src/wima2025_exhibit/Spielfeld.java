@@ -357,7 +357,7 @@ public class Spielfeld extends Frame implements WindowListener, KeyListener, Mou
           // ...sonst Font auf 48 setzen
           else
             gBackBuffer.setFont(gBackBuffer.getFont().deriveFont(48f));
-            
+          
           // Text in Zeilen aufteilen und zeichnen
           String[] lines = spielobjekte.get(i).text.split("\n");
           for (int j = 0; j < lines.length; j++) {
@@ -551,7 +551,6 @@ public class Spielfeld extends Frame implements WindowListener, KeyListener, Mou
   private Image bildLaden(String bildname) {
     // Bild für Spielobjekt laden und warten
     Toolkit toolkit = Toolkit.getDefaultToolkit();
-
     String pfad = "/" + getClass().getPackage().getName().replace(".", "/") + "/";
     Image bild = toolkit.getImage(getClass().getResource(pfad + bildname));
     MediaTracker tracker = new MediaTracker(this);
