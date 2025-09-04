@@ -1,17 +1,15 @@
 package wima2025_exhibit;
 
-import java.util.*;
-import java.awt.Dimension;
-import java.awt.Toolkit;
-import java.awt.Color;
-import java.util.HashMap;
-import java.util.Map;
 /*
 * Important notes about the program:
 * the info on how the csv should be structured are in the class related to each object that then is saved (Round, Player)
 * The info on how the csv should be structured for the images is in the ImageManager class
 * The relative paths are relative to the source foler of the project:  src/wima2025_exhibit/images
  */
+import java.util.*;
+import java.awt.Dimension;
+import java.awt.Toolkit;
+import java.awt.Color;
 
 class UniqueNameGenerator {
   /*
@@ -195,13 +193,14 @@ public class Main {
 
     // Get screen size for adaptive layout
     Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    System.out.println(screenSize);
     final int screenWIdth = (int) screenSize.getWidth();
     final int screenHeight = (int) screenSize.getHeight();
 
     // Constants for layout
     final int screenCenterX = screenWIdth / 2;
-    final int verticalSpacing = screenHeight / 7;
-    final int startY = screenHeight / 4;
+    final int verticalSpacing = screenHeight / 8;
+    final int startY = screenHeight / 6;
 
     final int buttonWidth = 200;
     final int buttonHeight = 100;
@@ -210,20 +209,19 @@ public class Main {
     final int imageHeight = 700;
     final int imageWidth = 500;
 
-    final int startX = screenCenterX - 500;
-    final int endX = screenCenterX + 500;
+    final int startX = screenCenterX - 700;
+    final int endX = screenCenterX + 700;
 
     // Position restart button and name text (common to all screens)
     restartButton.positionX = screenWIdth - 450;
-    restartButton.positionY = screenHeight - 110;
+    restartButton.positionY = screenHeight - 160;
     restartButton.breite = 400;
     restartButton.höhe = 50;
 
     // Spielobjekt ageText = new Spielobjekt();
+    nameText.textgrosse = 30f;
+    nameText.textfarbe = new Color(0, 0, 128);
     nameText.text = "";
-    nameText.textgrosse = 20f;
-    nameText.positionX = screenWIdth - 750;
-    nameText.positionY = screenHeight - 50;
 
     // Restart button
     restartButton.bildname = "graphics/button_erneut_starten.png";
@@ -232,28 +230,28 @@ public class Main {
 
     // Screen1 objects
     // Header image
-        headerImage.bildname = "graphics/header_logo.png"; // Replace with actual file path**
-        headerImage.breite = 300;
-        headerImage.höhe = 300;
-        headerImage.positionX = 50;
-        headerImage.positionY = 50;
-        headerText.textfarbe = new Color(0, 0, 87);
+    headerImage.bildname = "graphics/header_logo.png"; // Replace with actual file path**
+    headerImage.breite = 300;
+    headerImage.höhe = 300;
+    headerImage.positionX = 50;
+    headerImage.positionY = 50;
+    headerText.textfarbe = new Color(0, 0, 87);
 
-        // Header text
-        headerText.text = "Willkommen zum Maskenball-Spiel!";
-        headerText.textgrosse = 60f;
-        headerText.positionX = headerImage.positionX + headerImage.breite + 20;
+    // Header text
+    headerText.text = "Willkommen zum Maskenball-Spiel!";
+    headerText.textgrosse = 60f;
+    headerText.positionX = headerImage.positionX + headerImage.breite + 20;
 
-        float imageCenterY = headerImage.positionY + headerImage.höhe / 2;
-        float headerTextHeight = 60f; // approx height
-        headerText.positionY = (int)(imageCenterY - headerTextHeight / 2);
+    float imageCenterY = headerImage.positionY + headerImage.höhe / 2;
+    float headerTextHeight = 60f; // approx height
+    headerText.positionY = (int)(imageCenterY - headerTextHeight / 2);
 
-        // Description text (below header text)
-        descriptionText.text = "Bitte geben Sie die folgenden Informationen an, bevor Sie das Spiel starten.";
-        descriptionText.textgrosse = 30f;
-        descriptionText.textfarbe = new Color(0, 0, 128);
-        descriptionText.positionX = headerText.positionX;
-        descriptionText.positionY = (int)(headerText.positionY + headerTextHeight + 10);
+    // Description text (below header text)
+    descriptionText.text = "Bitte geben Sie die folgenden Informationen an, bevor Sie das Spiel starten.";
+    descriptionText.textgrosse = 30f;
+    descriptionText.textfarbe = new Color(0, 0, 128);
+    descriptionText.positionX = headerText.positionX;
+    descriptionText.positionY = (int)(headerText.positionY + headerTextHeight + 10);
 
     // Spielobjekt agePlus = new Spielobjekt();
     agePlus.bildname = "graphics/button_plus.png";
@@ -319,45 +317,45 @@ public class Main {
 
      // Age Prefix Text
     agePrefixText.positionX = startX;
-    agePrefixText.positionY = startY + 1 * verticalSpacing;
+    agePrefixText.positionY = startY + 2 * verticalSpacing;
 
     // Age Text
     ageText.positionX = startX + 300 ;
-    ageText.positionY = startY + 1 * verticalSpacing;
+    ageText.positionY = agePrefixText.positionY;
 
     // Age Minus Button
     ageMinus.positionX = endX - checkboxSize - 100;
-    ageMinus.positionY = startY + 1 * verticalSpacing - checkboxSize / 2 - 15;
+    ageMinus.positionY = agePrefixText.positionY - checkboxSize / 2 - 15;
 
     // Age Plus Button
     agePlus.positionX = endX - checkboxSize;
-    agePlus.positionY = startY + 1 * verticalSpacing - checkboxSize / 2 - 15;
+    agePlus.positionY = agePrefixText.positionY - checkboxSize / 2 - 15;
 
     // Gender Text
     genderText.positionX = startX;
-    genderText.positionY = startY + 2 * verticalSpacing;
+    genderText.positionY = agePrefixText.positionY + verticalSpacing;
 
     // Gender Buttons
     genderF.positionX = endX - 40 - 3 * buttonWidth;
-    genderF.positionY = startY + 2 * verticalSpacing - buttonHeight / 2 - 15;
+    genderF.positionY = genderText.positionY  - buttonHeight / 2 - 15;
 
     genderM.positionX = endX - 20 - 2 * buttonWidth;
-    genderM.positionY = startY + 2 * verticalSpacing - buttonHeight / 2 - 15;
+    genderM.positionY = genderText.positionY  - buttonHeight / 2 - 15;
 
     genderD.positionX = endX - buttonWidth;
-    genderD.positionY = startY + 2 * verticalSpacing - buttonHeight / 2 - 15;
+    genderD.positionY = genderText.positionY  - buttonHeight / 2 - 15;
 
     // Medical Training Text
     medicalTrainingText.positionX = startX;
-    medicalTrainingText.positionY = startY + 3 * verticalSpacing;
+    medicalTrainingText.positionY = genderText.positionY + verticalSpacing;
 
     // Checkbox
     medicalTrainingCheckBox.positionX = endX - checkboxSize;
-    medicalTrainingCheckBox.positionY = startY + 3 * verticalSpacing - checkboxSize / 2 - 15;
+    medicalTrainingCheckBox.positionY = medicalTrainingText.positionY  - checkboxSize / 2 - 15;
 
     // Start Button
     buttonStart.positionX = screenCenterX - buttonWidth / 2;
-    buttonStart.positionY = startY + 4 * verticalSpacing;
+    buttonStart.positionY = medicalTrainingText.positionY + verticalSpacing;
 
     // Screen 2
     // Spielobjekt textDescription = new Spielobjekt();
@@ -365,14 +363,14 @@ public class Main {
 
     // Spielobjekt arrowRight = new Spielobjekt();
     arrowRight.bildname = "graphics/arrow_right.png";
-    arrowRight.text = "Rechts";
+    arrowRight.text = "Links";
     arrowRight.textgrosse = 30f;
     arrowRight.breite = 100;
     arrowRight.höhe = 50;
 
     // Spielobjekt arrowLeft = new Spielobjekt();
     arrowLeft.bildname = "graphics/arrow_left.png";
-    arrowLeft.text = "Links";
+    arrowLeft.text = "Rechts";
     arrowLeft.textgrosse = 30f;
     arrowLeft.breite = 100;
     arrowLeft.höhe = 50;
@@ -389,7 +387,7 @@ public class Main {
 
     // Positioning for Screen 2
     // Image on the left side
-    image.positionX = screenCenterX - imageWidth - 40; // Center the image on the left side
+    image.positionX = startX; // Center the image on the left side
     image.positionY = startY;
 
     // Arrows at top-left and top-right of the image
@@ -404,8 +402,12 @@ public class Main {
     textDescription.positionY = startY + verticalSpacing;
 
     // Next button
-    buttonNext.positionX = textDescription.positionX;
-    buttonNext.positionY = textDescription.positionY + textDescription.höhe + 200;
+    buttonNext.positionX = textDescription.positionX - 20;
+    buttonNext.positionY = textDescription.positionY + textDescription.höhe + 150;
+
+    // position name text
+    nameText.positionX = buttonNext.positionX + 20;
+    nameText.positionY = buttonNext.positionY + 150;
 
     // Screen 3
     // Spielobjekt textFrage = new Spielobjekt();
@@ -419,7 +421,7 @@ public class Main {
 
     // Spielobjekt timer = new Spielobjekt();
     timerText.text = "Timer";
-    timerText.textgrosse = 20f;
+    timerText.textgrosse = 30f;
     timerText.breite = 0;
     timerText.höhe = 50;
 
@@ -441,7 +443,7 @@ public class Main {
     timerText.positionX = endX - timerText.breite;
     timerText.positionY = startY;
 
-    imageSegmented.positionX = screenCenterX - imageWidth - 40; // Center the image on the left side
+    imageSegmented.positionX = startX; // Center the image on the left side
     imageSegmented.positionY = startY;
 
     // Text to the right of the image
@@ -450,7 +452,7 @@ public class Main {
                                                       // and risk double click
 
     // Buttons below the text
-    buttonNein.positionX = textFrage.positionX; // Align left with text
+    buttonNein.positionX = textFrage.positionX - 20; // Align left with text
     buttonNein.positionY = textFrage.positionY + textFrage.höhe + 20; // Space below text
 
     buttonJa.positionX = buttonNein.positionX + buttonNein.breite + 20; // Next to Nein
@@ -465,11 +467,7 @@ public class Main {
     newGame();
     PlayerRecord currentPlayer = new PlayerRecord(nameGenerator.getUniqueName()); // Create a new player with a unique
                                                                                   // name
-    nameText.text = "Ihr Spiel Name ist: " + currentPlayer.getName();
-    nameText.positionX = startX;
-    nameText.textgrosse = 30f;
-    nameText.textfarbe = new Color(0, 0, 128);
-
+    nameText.text = "Ihr Spielname ist: " + currentPlayer.getName();
     int currentMaskId = 0; // Placeholder for current mask id
     boolean timer = false;
     int currentRepetition = 0; // Placeholder for current game number
@@ -498,7 +496,7 @@ public class Main {
         timer = false; // Stop the timer if time is up
         newGame();
         currentPlayer = new PlayerRecord(nameGenerator.getUniqueName());
-        nameText.text = "Ihr Spiel Name ist: " + currentPlayer.getName();
+        nameText.text = "Ihr Spielname ist: " + currentPlayer.getName();
         currentRepetition = 0;
       }
 
@@ -675,6 +673,9 @@ public class Main {
     if (organNameGerman == null) {
         organNameGerman = "unbekanntes Organ";
     }
+
+    // String formattedOrganName = "<b><color=red>" + organNameGerman + "</color></b>";
+
     textDescription.text = "Der Pfeil zeigt auf ein Organ (" + organNameGerman + ") im medizinischen Bild.\n" +
         "Entscheide für dieses eine Organ, ob die gezeigte Maske\n" +
         "die Grenzen des Organs präzise und vollständig abbildet.\n" ;

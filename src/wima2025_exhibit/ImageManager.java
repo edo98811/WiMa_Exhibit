@@ -83,10 +83,13 @@ public void readImages() {
 
 
   public void ImagesFoundHead() {
+    int count = 0;
     for (Map.Entry<Integer, ArrayList<String>> entry : imagesById.entrySet()) {
       int key = entry.getKey();
       ArrayList<String> value = entry.getValue();
       System.out.println(String.format("%d: %s", key, value));
+      count ++;
+      if (count == 5) break;
     }
   }
 
