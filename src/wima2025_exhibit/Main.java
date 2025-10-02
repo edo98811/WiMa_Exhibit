@@ -436,7 +436,7 @@ public class Main {
     buttonJa.höhe = buttonHeight;
 
     textFrage.breite = 250;
-    textFrage.höhe = 70;
+    textFrage.höhe = 50;
 
     // Positioning for Screen 3
     // Timer
@@ -496,6 +496,7 @@ public class Main {
         timer = false; // Stop the timer if time is up
         newGame();
         currentPlayer = new PlayerRecord(nameGenerator.getUniqueName());
+        ageText.text = currentPlayer.generateAgeText();
         nameText.text = "Ihr Spielname ist: " + currentPlayer.getName();
         currentRepetition = 0;
       }
